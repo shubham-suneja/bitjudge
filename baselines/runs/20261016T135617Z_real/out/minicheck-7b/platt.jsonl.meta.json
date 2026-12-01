@@ -1,0 +1,16 @@
+{
+ "key": "minicheck-7b",
+ "repo": "bespokelabs/Bespoke-MiniCheck-7B",
+ "rev": "1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8",
+ "weights_verified": [
+  "model-00001-of-00004.safetensors",
+  "model-00002-of-00004.safetensors",
+  "model-00003-of-00004.safetensors",
+  "model-00004-of-00004.safetensors"
+ ],
+ "max_model_len": 32768,
+ "vllm": "0.31.0",
+ "torch": "2.13.0+cu130",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "minicheck_commit": "b58b9fa69acbd1015ec970fa65dd752413a053d2"
+}

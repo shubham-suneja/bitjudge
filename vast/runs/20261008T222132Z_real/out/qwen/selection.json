@@ -1,0 +1,14 @@
+{
+ "selected_T": 1,
+ "depth": null,
+ "seeds": {
+  "0": {
+   "best_epoch": 1,
+   "val_kl": 0.3135793509177153
+  },
+  "1": {
+   "best_epoch": 2,
+   "val_kl": 0.3172543152229781
+  }
+ }
+}

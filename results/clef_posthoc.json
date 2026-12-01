@@ -1,0 +1,160 @@
+{
+ "T": 0.30975247928892463,
+ "bias_vs_grounded": {
+  "weakened": 6.321,
+  "unsupported": 8.461,
+  "contradicted": 7.67
+ },
+ "test_raw": {
+  "n": 219,
+  "accuracy": 0.5251,
+  "macro_f1": 0.5368,
+  "ece": 0.1681,
+  "brier": 0.6224,
+  "nll": 1.0453,
+  "mean_confidence": 0.6782,
+  "per_class": {
+   "grounded": {
+    "precision": 0.3577,
+    "recall": 1.0,
+    "f1": 0.5269,
+    "support": 49,
+    "predicted": 137
+   },
+   "weakened": {
+    "precision": 0.2222,
+    "recall": 0.0563,
+    "f1": 0.0899,
+    "support": 71,
+    "predicted": 18
+   },
+   "unsupported": {
+    "precision": 0.973,
+    "recall": 0.6,
+    "f1": 0.7423,
+    "support": 60,
+    "predicted": 37
+   },
+   "contradicted": {
+    "precision": 0.963,
+    "recall": 0.6667,
+    "f1": 0.7879,
+    "support": 39,
+    "predicted": 27
+   }
+  },
+  "confusion": {
+   "grounded": {
+    "grounded": 49,
+    "weakened": 0,
+    "unsupported": 0,
+    "contradicted": 0
+   },
+   "weakened": {
+    "grounded": 67,
+    "weakened": 4,
+    "unsupported": 0,
+    "contradicted": 0
+   },
+   "unsupported": {
+    "grounded": 15,
+    "weakened": 8,
+    "unsupported": 36,
+    "contradicted": 1
+   },
+   "contradicted": {
+    "grounded": 6,
+    "weakened": 6,
+    "unsupported": 1,
+    "contradicted": 26
+   }
+  }
+ },
+ "test_recalibrated": {
+  "n": 219,
+  "accuracy": 0.7854,
+  "macro_f1": 0.7944,
+  "ece": 0.0851,
+  "brier": 0.3261,
+  "nll": 0.6307,
+  "mean_confidence": 0.8027,
+  "per_class": {
+   "grounded": {
+    "precision": 0.6842,
+    "recall": 0.7959,
+    "f1": 0.7358,
+    "support": 49,
+    "predicted": 57
+   },
+   "weakened": {
+    "precision": 0.6933,
+    "recall": 0.7324,
+    "f1": 0.7123,
+    "support": 71,
+    "predicted": 75
+   },
+   "unsupported": {
+    "precision": 0.9123,
+    "recall": 0.8667,
+    "f1": 0.8889,
+    "support": 60,
+    "predicted": 57
+   },
+   "contradicted": {
+    "precision": 0.9667,
+    "recall": 0.7436,
+    "f1": 0.8406,
+    "support": 39,
+    "predicted": 30
+   }
+  },
+  "confusion": {
+   "grounded": {
+    "grounded": 39,
+    "weakened": 8,
+    "unsupported": 2,
+    "contradicted": 0
+   },
+   "weakened": {
+    "grounded": 17,
+    "weakened": 52,
+    "unsupported": 2,
+    "contradicted": 0
+   },
+   "unsupported": {
+    "grounded": 0,
+    "weakened": 7,
+    "unsupported": 52,
+    "contradicted": 1
+   },
+   "contradicted": {
+    "grounded": 1,
+    "weakened": 8,
+    "unsupported": 1,
+    "contradicted": 29
+   }
+  }
+ },
+ "aux_mean_by_label": {
+  "p_supported_as_stated": {
+   "grounded": 0.867,
+   "weakened": 0.738,
+   "unsupported": 0.207,
+   "contradicted": 0.197
+  },
+  "p_conflicts": {
+   "grounded": 0.095,
+   "weakened": 0.085,
+   "unsupported": 0.111,
+   "contradicted": 0.451
+  },
+  "p_same_subject": {
+   "grounded": 0.868,
+   "weakened": 0.859,
+   "unsupported": 0.619,
+   "contradicted": 0.816
+  }
+ },
+ "auroc_weak_vs_ground_from_1-p_supported_as_stated": 0.7870273109243697,
+ "auroc_weak_vs_ground_from_p_weakened": 0.8149009603841537
+}

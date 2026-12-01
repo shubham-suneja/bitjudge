@@ -1,0 +1,29 @@
+{
+ "model": "Cloudflare/clef (27B) nf4/fp16 on 2xT4, schema run_clef.py sha c6e132f0",
+ "fit_on": "GROUNDBENCH distill_dev, 193 cases (kaggle/out_v2/clef27_distill_dev.jsonl)",
+ "form": "p' = softmax(log(p)/T + b), labels order grounded,weakened,unsupported,contradicted, b_grounded = 0",
+ "theta": [
+  -1.134917519999848,
+  6.869928096007629,
+  7.76229616073663,
+  7.650360194575491
+ ],
+ "T": 0.3214486333243473,
+ "b": {
+  "grounded": 0.0,
+  "weakened": 6.869928096007629,
+  "unsupported": 7.76229616073663,
+  "contradicted": 7.650360194575491
+ },
+ "dev_nll_before": 0.7397486847356243,
+ "dev_nll_after": 0.3235835268354611,
+ "dev_in_sample_after": {
+  "n": 193,
+  "accuracy": 0.8652849740932642,
+  "macro_f1": 0.87755,
+  "ece": 0.04276703240756773,
+  "brier": 0.18664401490861066,
+  "nll": 0.3235835268354611,
+  "mean_confidence": 0.8754346100873194
+ }
+}

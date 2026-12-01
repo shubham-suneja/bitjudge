@@ -1,0 +1,28 @@
+{
+ "tag": "stageL_d14",
+ "depth": 14,
+ "T": 1,
+ "val_kl": 0.3466488571486173,
+ "best_epoch": 2,
+ "steps": 626,
+ "n_train": 2500,
+ "n_val": 493,
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.29239003029399024,
+   "val_kl": 0.3674589179108641,
+   "steps": 313,
+   "sec": 178.5,
+   "partial": false
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.24962717739823528,
+   "val_kl": 0.3466488571486173,
+   "steps": 313,
+   "sec": 171.8,
+   "partial": false
+  }
+ ]
+}

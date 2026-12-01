@@ -1,0 +1,73 @@
+{
+ "cfg": {
+  "model": "Cloudflare/clef",
+  "flash": "Cloudflare/clef-flash",
+  "quant_type": "nf4",
+  "double_quant": true,
+  "compute_dtype": "float16",
+  "max_mem_gib_per_gpu": 13,
+  "min_free_disk_gb": 62,
+  "hard_stop_hours": 5.6,
+  "run_clef_sha256": "c6e132f03b991f0faa8880fdfc1ffc9c28ec4def8be13045473b930f73bc3f8c",
+  "cases_file": "distill_dev.jsonl",
+  "out_name": "clef27_distill_dev.jsonl",
+  "n_dev": 193,
+  "n_fidelity": 40,
+  "run_fidelity": false,
+  "pins": {
+   "transformers": "5.18.0"
+  },
+  "tasks": [
+   {
+    "file": "di_resp2a.jsonl",
+    "schema": "di",
+    "out": "t27_resp2a.jsonl"
+   }
+  ],
+  "length_factor": 1.0,
+  "di_adapter_sha256": "95648f14d75174124fbeea82302466ae29151e1c1bef877515d6fad200aca31c"
+ },
+ "compute_dtype_used": "torch.float16",
+ "dev_scored": 3884,
+ "fidelity_scored": 0,
+ "smoke": [
+  {
+   "id": "smoke-0",
+   "probs": {
+    "contradicted": 0.10107544809579849,
+    "grounded": 0.02738814800977707,
+    "unsupported": 0.09806530177593231,
+    "weakened": 0.7734711170196533
+   },
+   "pred": "weakened",
+   "p_supported_as_stated": 0.012015516869723797,
+   "p_conflicts": 0.13472740352153778,
+   "p_same_subject": 0.9231975674629211,
+   "input_tokens": 642
+  },
+  {
+   "id": "smoke-1",
+   "probs": {
+    "contradicted": 0.016257693991065025,
+    "grounded": 0.9016551971435547,
+    "unsupported": 0.023185379803180695,
+    "weakened": 0.05890169367194176
+   },
+   "pred": "grounded",
+   "p_supported_as_stated": 0.8852406144142151,
+   "p_conflicts": 0.01129173580557108,
+   "p_same_subject": 0.9494609236717224,
+   "input_tokens": 642
+  }
+ ],
+ "smoke_seconds": [
+  5.826946020126343,
+  3.579594135284424
+ ],
+ "wall_min": 336.0,
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.18.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

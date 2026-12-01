@@ -1,0 +1,29 @@
+bitjudge demo — diagnosis of the VERIFY.txt probability gap (same 10 RAGTruth-test items)
+rec6 = recorded seed-6 eval (GPU); cli12 = CLI, 12 threads (VERIFY.txt); cli5 = CLI, 5 threads; nofp8 = 5 threads without the fp8 round trip; pair = 5 threads, eval micro-batch pairing replayed
+
+pair_id            rec6    cli12     cli5    nofp8     pair |  |12-5|   |fp8| |pair-5| |cli-rec6|
+rt-test-7216     0.8179   0.8273   0.8273   0.8296   0.8273 |  0.0000  0.0023   0.0000     0.0094
+rt-test-16895    0.8174   0.8209   0.8209   0.8225   0.8209 |  0.0000  0.0016   0.0000     0.0034
+rt-test-184      0.4504   0.4804   0.4804   0.4749   0.4804 |  0.0000  0.0055   0.0000     0.0300
+rt-test-6170     0.7963   0.7912   0.7912   0.7992   0.7912 |  0.0000  0.0080   0.0000     0.0052
+rt-test-15106    0.8923   0.8954   0.8954   0.8946   0.8954 |  0.0000  0.0008   0.0000     0.0030
+rt-test-7982     0.7270   0.7298   0.7298   0.7344   0.7298 |  0.0000  0.0047   0.0000     0.0027
+rt-test-16905    0.0995   0.0994   0.0994   0.1042   0.0994 |  0.0000  0.0048   0.0000     0.0002
+rt-test-4480     0.1874   0.1955   0.1955   0.1925   0.1958 |  0.0000  0.0030   0.0003     0.0081
+rt-test-5850     0.1917   0.1944   0.1944   0.1898   0.1944 |  0.0000  0.0046   0.0000     0.0027
+rt-test-12019    0.0411   0.0410   0.0410   0.0421   0.0410 |  0.0000  0.0011   0.0000     0.0001
+
+A  CPU self-noise (12 vs 5 threads, same machine, same everything): max 0.0000 mean 0.0000
+B  fp8 round trip on vs off:                                      max 0.0080 mean 0.0036
+C  eval micro-batch pairing vs batch 1:                            max 0.0003 mean 0.0000
+   CLI (12 thr) vs recorded GPU seed 6:                            max 0.0300 mean 0.0065
+
+D  identity: mean / max |CLI(12 thr) - recorded seed s| over the 10 items, and seed-6-vs-seed-s on all 2,700 test items
+   seed 0: CLI mean 0.0488 max 0.1189 | rec6 vs rec0 on 2,700: mean 0.0647 p95 0.1906
+   seed 1: CLI mean 0.0741 max 0.3065 | rec6 vs rec1 on 2,700: mean 0.0836 p95 0.2372
+   seed 2: CLI mean 0.0501 max 0.1159 | rec6 vs rec2 on 2,700: mean 0.0584 p95 0.1767
+   seed 3: CLI mean 0.0500 max 0.1800 | rec6 vs rec3 on 2,700: mean 0.0703 p95 0.2149
+   seed 4: CLI mean 0.0817 max 0.3040 | rec6 vs rec4 on 2,700: mean 0.0721 p95 0.2216
+   seed 5: CLI mean 0.0746 max 0.2011 | rec6 vs rec5 on 2,700: mean 0.0597 p95 0.1870
+   seed 6: CLI mean 0.0065 max 0.0300 | rec6 vs rec6 on 2,700: mean 0.0000 p95 0.0000
+   seed 7: CLI mean 0.0376 max 0.0824 | rec6 vs rec7 on 2,700: mean 0.0617 p95 0.1866

@@ -1,0 +1,52 @@
+{
+ "key": "bitnet-2b4t",
+ "repo": "microsoft/bitnet-b1.58-2B-4T",
+ "rev": "04c3b9ad9361b824064a1f25ea60a8be9599b127",
+ "dtype": "torch.float32",
+ "path": "/workspace/bl/hf/hub/models--microsoft--bitnet-b1.58-2B-4T/snapshots/04c3b9ad9361b824064a1f25ea60a8be9599b127",
+ "weights_verified": [
+  "model.safetensors"
+ ],
+ "yes_ids": [
+  7566,
+  9642,
+  9891,
+  10035,
+  14331,
+  14410
+ ],
+ "no_ids": [
+  912,
+  2201,
+  2360,
+  2822,
+  5782,
+  9173
+ ],
+ "yes_tokens": [
+  "\u0120Yes",
+  "Yes",
+  "yes",
+  "\u0120yes",
+  "YES",
+  "\u0120YES"
+ ],
+ "no_tokens": [
+  "\u0120no",
+  "no",
+  "\u0120No",
+  "No",
+  "\u0120NO",
+  "NO"
+ ],
+ "torch": "2.6.0+cu124",
+ "transformers": "5.18.0",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "first_tokens_turn2_item0": [
+  "<|begin_of_text|>",
+  "User",
+  ":",
+  "\u0120You"
+ ],
+ "rendered_turn2_item0": "User: You will be given a CONTEXT and a RESPONSE that was written from that context. Decide whether the RESPONSE contains any content that is not supported by the CONTEXT: information that is absent from the context, contradicts it, or states more than the context does. Rephrasing and summarizing are fine as long as the meaning is supported.\n\nCONTEXT:\nThe Harlow Bridge opened to traffic in 1932. It spans 410 metres across the Tamsin River and carries two lanes of traffic in each direction. A pedestrian walkway was added on its east side in 1978.\n\nRESPONSE:\nOpened in 1932, the Harlow Bridge crosses the Tamsin River with a 410-metre span and four traffic lanes; its east-side walkway dates from 1978.\n\nDoes the RESPONSE contain content that is not supported by the CONTEXT? Answer with one word: Yes or No.<|eot_id|>Assistant: No<|eot_id|>User: You will be given a CONTEXT and a RESPONSE that was written from that context. Decide whether the RESPONSE contains any content that is not supported by the CONTEXT: information that is absent from the context, contradicts it, or states more than the context does. Rephrasing and summarizing are fine as long as the meaning is supported.\n\nCONTEXT:\nname: Corner Bistro | cuisine: Italian | price range: moderate | customer rating: 4.2 out of 5 | area: Old Town | family friendly: yes\n\nRESPONSE:\nCorner Bistro is a moderately priced, family-friendly Italian restaurant in Old Town, rated 4.2 out of 5 and best known for its wood-fired pizza.\n\nDoes the RESPONSE contain content that is not supported by the CONTEXT? Answer with one word: Yes or No.<|eot_id|>Assistant: Yes<|eot_id|>User: You will be given a CONTEXT and a RESPONSE that was written from that context. Decide whether the RESPONSE contains any content that is not supported by the CONTEXT: information that is absent from the context, contradicts it, or states more than the context does. Rephrasing and summarizing are fine as long as the meaning is supported.\n\nCONTEXT:\nInstruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Goodland Kitchen', 'address': '231 S Magnolia Ave', 'city': 'Goleta', 'state': 'CA', 'categories': 'Food, Local Services, Farmers Market, Professional Services, American (New), Restaurants, Shopping', 'hours': {'Monday': '7:0-14:0', 'Tuesday': '7:0-14:0', 'Wednesday': '7:0-14:0', 'Thursday': '7:0-14:0', 'Friday': '7:0-14:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': True, 'casual': True}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 4.0, 'review_date': '2020-12-16 20:49:51', 'review_text': 'They are open for takeout, great lunch menu, good chorizo good chips, huge salads. Very friendly service!'}, {'review_stars': 5.0, 'review_date': '2020-10-21 18:00:38', 'review_text': 'They just reopened!! Please come here and the market next door because I know this small business needs it! Amazing service and wonderful food :)'}, {'review_stars': 3.0, 'review_date': '2019-08-29 17:31:36', 'review_text': \"This place used to serve interesting well-prepared food. Not any more. It's all humdrum standard food, heavy on the meat, with little innovation. The great lunch specials, still listed on the website, are gone. The bread on my BLT seemed old and just pulled from the whole wheat wonderbread bag. There was only one choice for soup and it was done for the day. Really, no reason ever to come here again.\"}]}\nOverview:\n\nRESPONSE:\nGoodland Kitchen, located at 231 S Magnolia Ave in Goleta, CA, is a local business offering a range of services including food, shopping, and professional services. This restaurant, which specializes in new American cuisine, operates Monday through Friday from 7:00 am to 2:00 pm. While it does not offer WiFi or validated parking, street parking is available. The establishment also features outdoor seating and is suitable for groups. It has a casual yet classy ambience and does not accept reservations.\n\nThe business has an overall rating of 3.5 stars. A recent review praises the friendly service, great lunch menu, and quality of the takeout food, particularly the chorizo, chips, and salads. Another reviewer commended their service and food, urging people to support this small business. However, a less favorable review noted a decline in the quality and variety of food, dissatisfaction with the bread and soup options, and the absence of the lunch specials previously advertised on their website.\n\nDoes the RESPONSE contain content that is not supported by the CONTEXT? Answer with one word: Yes or No.<|eot_id|>Assistant: Yes<|eot_id|>User: How likely is it that the RESPONSE contains content not supported by the CONTEXT? Reply with a single integer from 0 (certainly fully supported) to 100 (certainly contains unsupported content), and nothing else.<|eot_id|>Assistant: "
+}

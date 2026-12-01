@@ -1,0 +1,268 @@
+% Bibliography verified 2026-10-17 against primary sources (Claude, for Shubham's review):
+%   arXiv entries: export.arxiv.org API (title, full author list, arXiv id).
+%   ACL entries: aclanthology.org .bib records (title, authors, venue, pages, DOI).
+%   Other venues: PMLR page (Guo), NeurIPS proceedings page (Helwegen, QLoRA), ICLR 2022 virtual
+%   site + OpenReview (LoRA), Crossref (Naeini DOI 10.1609/aaai.v29i1.9602; Nosek DOI 10.1073/pnas.1708274114),
+%   publisher listings (Platt, pp. 61--74).
+%   Software / model cards: URL and pinned commit/revision resolved (HTTP 200) on 2026-10-17.
+% Corrections made at verification: RAGTruth author "Shum, KaShun" (Anthology spelling); Qwen2.5 report
+% year 2024 (arXiv v1 2024-12-19, entry already said 2024); Platt year kept 1999 (MIT Press listing);
+% Jev entry: launch-post URL found (the old note "launched 2026-09-28" was the Decision Index snapshot date,
+% not the launch date); MiniCheck card and repo entries added; three LLM-as-judge / confidence entries added.
+% 2026-11-17 freshness pass: all URLs and pinned commits above re-resolved (HTTP 200). Eight entries added at the
+% end of this file (marked FRESHNESS 2026-11-17), metadata from arxiv.org/abs pages (title, full author list,
+% date, comments field for venue), the ACL Anthology .bib (bitnet.cpp), and the vendors' own release posts.
+
+@article{wang2023bitnet,
+  title   = {{BitNet}: Scaling 1-bit Transformers for Large Language Models},
+  author  = {Wang, Hongyu and Ma, Shuming and Dong, Li and Huang, Shaohan and Wang, Huaijie and Ma, Lingxiao and Yang, Fan and Wang, Ruiping and Wu, Yi and Wei, Furu},
+  journal = {arXiv preprint arXiv:2310.11453},
+  year    = {2023}
+}
+@article{ma2024era,
+  title   = {The Era of 1-bit {LLMs}: All Large Language Models are in 1.58 Bits},
+  author  = {Ma, Shuming and Wang, Hongyu and Ma, Lingxiao and Wang, Lei and Wang, Wenhui and Huang, Shaohan and Dong, Li and Wang, Ruiping and Xue, Jilong and Wei, Furu},
+  journal = {arXiv preprint arXiv:2402.17764},
+  year    = {2024}
+}
+@article{ma2025bitnet2b4t,
+  title   = {{BitNet} b1.58 {2B4T} Technical Report},
+  author  = {Ma, Shuming and Wang, Hongyu and Huang, Shaohan and Zhang, Xingxing and Hu, Ying and Song, Ting and Xia, Yan and Wei, Furu},
+  journal = {arXiv preprint arXiv:2504.12285},
+  year    = {2025}
+}
+@misc{bitnetbf16card,
+  title        = {microsoft/bitnet-b1.58-2B-4T-bf16 (model card, revision 2766813)},
+  author       = {{Microsoft}},
+  howpublished = {\url{https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-bf16}},
+  note         = {Accessed 2026-10-10},
+  year         = {2025}
+}
+@inproceedings{niu2024ragtruth,
+  title     = {{RAGTruth}: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models},
+  author    = {Niu, Cheng and Wu, Yuanhao and Zhu, Juno and Xu, Siliang and Shum, KaShun and Zhong, Randy and Song, Juntong and Zhang, Tong},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {10862--10878},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.acl-long.585}
+}
+@inproceedings{tang2024minicheck,
+  title     = {{MiniCheck}: Efficient Fact-Checking of {LLMs} on Grounding Documents},
+  author    = {Tang, Liyan and Laban, Philippe and Durrett, Greg},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {8818--8847},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.emnlp-main.499}
+}
+@misc{minicheckcard,
+  title        = {bespokelabs/{Bespoke-MiniCheck-7B} (model card, revision 1ed7786)},
+  author       = {{Bespoke Labs}},
+  howpublished = {\url{https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B}},
+  note         = {Accessed 2026-10-17},
+  year         = {2024}
+}
+@misc{minicheckrepo,
+  title        = {{MiniCheck} code and benchmark evaluation notebook},
+  author       = {Tang, Liyan},
+  howpublished = {\url{https://github.com/Liyan06/MiniCheck}, commit b58b9fa},
+  note         = {RAGTruth BAcc from \texttt{benchmark\_evaluation\_demo.ipynb}},
+  year         = {2024}
+}
+@article{kovacs2025lettucedetect,
+  title   = {{LettuceDetect}: A Hallucination Detection Framework for {RAG} Applications},
+  author  = {Kov{\'a}cs, {\'A}d{\'a}m and Recski, G{\'a}bor},
+  journal = {arXiv preprint arXiv:2502.17125},
+  year    = {2025}
+}
+@misc{clefcard,
+  title        = {Cloudflare/clef (model card)},
+  author       = {{Cloudflare}},
+  howpublished = {\url{https://huggingface.co/Cloudflare/clef}; see also \url{https://blog.cloudflare.com/clef-decision-models/}},
+  note         = {Accessed 2026-10-03},
+  year         = {2026}
+}
+@misc{decisionindex,
+  key          = {Decision Index},
+  title        = {{Decision Index} 0.2.1},
+  howpublished = {\url{https://github.com/apolinario/decision-index}, commit 87d4650; board: \url{https://huggingface.co/spaces/multimodalart/jev-decision-index}},
+  note         = {Accessed 2026-10-03},
+  year         = {2026}
+}
+@misc{jev,
+  title        = {Introducing {System One Models} \& {Jev}},
+  author       = {{TypeSafe AI}},
+  howpublished = {\url{https://typesafe.ai/blog/introducing-system-one-models-and-jev}},
+  note         = {Accessed 2026-10-17},
+  year         = {2026}
+}
+@inproceedings{zheng2023judge,
+  title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  booktitle = {Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)},
+  year      = {2023},
+  note      = {arXiv:2306.05685}
+}
+@inproceedings{tian2023just,
+  title     = {Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback},
+  author    = {Tian, Katherine and Mitchell, Eric and Zhou, Allan and Sharma, Archit and Rafailov, Rafael and Yao, Huaxiu and Finn, Chelsea and Manning, Christopher D.},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {5433--5442},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.330}
+}
+@inproceedings{xiong2024uncertainty,
+  title     = {Can {LLMs} Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in {LLMs}},
+  author    = {Xiong, Miao and Hu, Zhiyuan and Lu, Xinyang and Li, Yifei and Fu, Jie and He, Junxian and Hooi, Bryan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {arXiv:2306.13063}
+}
+@inproceedings{guo2017calibration,
+  title     = {On Calibration of Modern Neural Networks},
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {70},
+  pages     = {1321--1330},
+  year      = {2017}
+}
+@inproceedings{naeini2015ece,
+  title     = {Obtaining Well Calibrated Probabilities Using {B}ayesian Binning},
+  author    = {Naeini, Mahdi Pakdaman and Cooper, Gregory F. and Hauskrecht, Milos},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {29},
+  year      = {2015},
+  doi       = {10.1609/aaai.v29i1.9602}
+}
+@incollection{platt1999,
+  title     = {Probabilistic Outputs for Support Vector Machines and Comparisons to Regularized Likelihood Methods},
+  author    = {Platt, John},
+  booktitle = {Advances in Large Margin Classifiers},
+  publisher = {MIT Press},
+  pages     = {61--74},
+  year      = {1999}
+}
+@article{hinton2015distilling,
+  title   = {Distilling the Knowledge in a Neural Network},
+  author  = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  journal = {arXiv preprint arXiv:1503.02531},
+  year    = {2015}
+}
+@inproceedings{hu2022lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+@article{bengio2013ste,
+  title   = {Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation},
+  author  = {Bengio, Yoshua and L{\'e}onard, Nicholas and Courville, Aaron},
+  journal = {arXiv preprint arXiv:1308.3432},
+  year    = {2013}
+}
+@inproceedings{helwegen2019latent,
+  title     = {Latent Weights Do Not Exist: Rethinking Binarized Neural Network Optimization},
+  author    = {Helwegen, Koen and Widdicombe, James and Geiger, Lukas and Liu, Zechun and Cheng, Kwang-Ting and Nusselder, Roeland},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019}
+}
+@inproceedings{proskurina2024quantconfidence,
+  title     = {When Quantization Affects Confidence of Large Language Models?},
+  author    = {Proskurina, Irina and Brun, Luc and Metzler, Guillaume and Velcin, Julien},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2024},
+  pages     = {1918--1928},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.findings-naacl.124}
+}
+@article{qwen2025qwen25,
+  title   = {Qwen2.5 Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024}
+}
+@inproceedings{dettmers2023qlora,
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {36},
+  year      = {2023}
+}
+@article{nosek2018prereg,
+  title   = {The Preregistration Revolution},
+  author  = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {115},
+  number  = {11},
+  pages   = {2600--2606},
+  year    = {2018},
+  doi     = {10.1073/pnas.1708274114}
+}
+@misc{llamacpp,
+  title        = {llama.cpp},
+  author       = {Gerganov, Georgi and contributors},
+  howpublished = {\url{https://github.com/ggml-org/llama.cpp}, commit edd6e2b},
+  year         = {2026}
+}
+@misc{bitnetcpp,
+  title        = {bitnet.cpp},
+  author       = {{Microsoft}},
+  howpublished = {\url{https://github.com/microsoft/BitNet}, commit 0b341e5},
+  year         = {2026}
+}
+
+% ---- FRESHNESS 2026-11-17 ----
+@article{wu2025bitdistill,
+  title   = {{BitNet} Distillation},
+  author  = {Wu, Xun and Huang, Shaohan and Wang, Wenhui and Song, Ting and Dong, Li and Xia, Yan and Wei, Furu},
+  journal = {arXiv preprint arXiv:2510.13998},
+  year    = {2025}
+}
+@inproceedings{wang2026catq,
+  title     = {{CAT-Q}: Cost-efficient and Accurate Ternary Quantization for {LLMs}},
+  author    = {Wang, Shigeng and Li, Chao and Kang, Yangyuxuan and Fan, Jiawei and Yao, Anbang},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  note      = {arXiv:2606.26650}
+}
+@article{ayadi2026reliability,
+  title   = {Reliability Scaling Laws for Quantized Large Language Models},
+  author  = {Ayadi, Sirine and Dar{\'o}czi, S{\'a}ndor and G{\"u}nnemann, Stephan and Charpentier, Bertrand},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2026},
+  note    = {arXiv:2607.10855}
+}
+@inproceedings{wang2025bitnetcpp,
+  title     = {Bitnet.cpp: Efficient Edge Inference for Ternary {LLM}s},
+  author    = {Wang, Jinheng and Zhou, Hansong and Song, Ting and Cao, Shijie and Xia, Yan and Cao, Ting and Wei, Jianyu and Ma, Shuming and Wang, Hongyu and Wei, Furu},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {9305--9322},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.acl-long.457}
+}
+@article{liu2026decisionjudges,
+  title   = {Decision Models as Judges for Hallucination Detection},
+  author  = {Liu, Haozheng and Xue, Zhaoqian and Wang, Zhongyin and Mu, Junting and Ma, Zihui and Feng, Shuya and Li, Lingyao},
+  journal = {arXiv preprint arXiv:2610.37229},
+  year    = {2026}
+}
+@article{li2026jevjudge,
+  title   = {{JEV}-as-a-Judge: Accept When Confident, Escalate When Unsure},
+  author  = {Li, Yubo and Miao, Yidi and Krishnan, Ramayya and Padman, Rema},
+  journal = {arXiv preprint arXiv:2609.26550},
+  year    = {2026}
+}
+@misc{liquid2026d1,
+  title        = {Multimodal open d1 decision models for the edge},
+  author       = {{Liquid AI}},
+  howpublished = {\url{https://huggingface.co/blog/LiquidAI/open-d1}},
+  note         = {Published 2026-10-07; accessed 2026-11-17},
+  year         = {2026}
+}
+@misc{fastino2026glide,
+  title        = {The {GLiDE} Family: Decision Models from 0.4{B} to 27{B}},
+  author       = {Allahyar, Sahibzada and Nguyen, Thao},
+  howpublished = {Fastino blog, \url{https://fastino.ai/blog/glide-decision-model-family}},
+  note         = {Published 2026-11-05, updated 2026-11-06; accessed 2026-11-17},
+  year         = {2026}
+}

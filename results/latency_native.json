@@ -1,0 +1,94 @@
+{
+ "what": "CPU prefill of a 1,024-token prompt through the FULL 30-layer BitNet b1.58 2B4T body, batch 1",
+ "machine": "AMD Ryzen 5 3600 (6c/12t, AVX2, no AVX-512), 62 GB RAM; see latency/LATENCY.md",
+ "command": "llama-bench -m <model> -p 512,1024,2048 -n 0 -t {6,12} -r 5 (mean of 5 after 1 warm-up)",
+ "commits": {
+  "llama.cpp": "edd6e2bbdad5930899a93db8fa73c3b61c7b9bcc (+ latency/llama.cpp-local-patch.diff)",
+  "bitnet.cpp": "0b341e582afbf9e1011f24744b554c96a3477eb5"
+ },
+ "rows": {
+  "bitnetcpp_I2_S": {
+   "engine": "bitnet.cpp I2_S (official packed file)",
+   "threads": 12,
+   "pp1024_tok_per_s": 166.62,
+   "pp1024_tok_per_s_sd": 1.77,
+   "pp1024_ms": 6145.720801824511,
+   "pp1024_s": 6.145720801824511,
+   "all_tests_tok_per_s": {
+    "pp512": [
+     176.91,
+     3.73
+    ],
+    "pp1024": [
+     166.62,
+     1.77
+    ],
+    "pp2048": [
+     146.87,
+     1.27
+    ]
+   },
+   "source": "latency/results/rerun_quiet/bitnetcpp-I2_S-t12.md",
+   "load_before": "0.92 3.15 4.62 1/1260 4110543",
+   "timestamp": "2026-10-03T16:58:15+02:00",
+   "load_after": "10.98 6.39 5.62 1/1224 4114618"
+  },
+  "llamacpp_TQ2_0": {
+   "engine": "llama.cpp TQ2_0",
+   "threads": 12,
+   "pp1024_tok_per_s": 158.55,
+   "pp1024_tok_per_s_sd": 2.0,
+   "pp1024_ms": 6458.530432040365,
+   "pp1024_s": 6.458530432040365,
+   "all_tests_tok_per_s": {
+    "pp512": [
+     165.64,
+     1.93
+    ],
+    "pp1024": [
+     158.55,
+     2.0
+    ],
+    "pp2048": [
+     137.78,
+     8.13
+    ]
+   },
+   "source": "latency/results/rerun_quiet/TQ2_0-t12.md",
+   "load_before": "0.98 3.97 6.05 1/1224 4078187",
+   "timestamp": "2026-10-03T16:40:06+02:00",
+   "load_after": "11.42 7.20 6.97 1/1220 4082568"
+  },
+  "llamacpp_f16": {
+   "engine": "llama.cpp f16 GGUF of the same ternary values",
+   "threads": 6,
+   "pp1024_tok_per_s": 75.95,
+   "pp1024_tok_per_s_sd": 0.06,
+   "pp1024_ms": 13482.5543120474,
+   "pp1024_s": 13.4825543120474,
+   "all_tests_tok_per_s": {
+    "pp512": [
+     77.86,
+     0.04
+    ],
+    "pp1024": [
+     75.95,
+     0.06
+    ],
+    "pp2048": [
+     72.48,
+     0.05
+    ]
+   },
+   "source": "latency/results/rerun_quiet/f16-t6.md",
+   "load_before": "0.94 3.77 5.61 1/1238 4089849",
+   "timestamp": "2026-10-03T16:46:34+02:00",
+   "load_after": "6.21 5.31 5.78 1/1223 4098268"
+  }
+ },
+ "head_fp32_pytorch_s": {
+  "value": 0.109,
+  "source": "LANEA_RESULT.md ('The head adds 109 ms', section 1; '0.11 s', section 6 table); no raw timing log was kept for this measurement"
+ },
+ "note": "ms = 1024 / (tok/s) * 1000. The student runs 17 of the 30 layers; a student ported to these kernels has not been built or fidelity-checked."
+}

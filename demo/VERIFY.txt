@@ -1,0 +1,53 @@
+bitjudge demo — sanity gate: CLI vs recorded round-4 eval predictions (ternary arm, seed 6)
+run at 2026-10-14T17:53:17Z on x86_64, 12 threads, torch 2.14.1+cpu
+checkpoint  vast/runs/r4_20261009T141341Z_real_s6-7/out/bitnet/best_seed6.pt  sha256 d2f96194ba56ab37f70a8eea5985ddf3209270249947fc5254168ed3b381ff63
+            best epoch 9, val KL 0.212357 (selection rule: best val KL)
+body        microsoft/bitnet-b1.58-2B-4T @ 04c3b9ad9361b824064a1f25ea60a8be9599b127, packed ternary, fp32 activations (eval: body_dtype fp32)
+recorded    vast/runs/r4_20261009T141341Z_real_s6-7/out/bitnet/seed6/student_rt.jsonl (RTX 4090, torch 2.6.0+cu124, transformers 5.18.0)
+inputs      exact eval requests from kaggle/r4_dataset/st_eval_rt.jsonl; sample seed 20261014
+tolerance   |p_cli - p_recorded| <= 0.001 (declared before the run)
+
+pair_id        task       gold   tok  p_recorded       p_cli   abs diff verdict match  latency
+rt-test-7216   Data2txt      1   935    0.817903    0.827292   9.39e-03          True    8.35s
+rt-test-16895  QA            1   560    0.817448    0.820879   3.43e-03          True    4.74s
+rt-test-184    Summary       1  1671    0.450377    0.480413   3.00e-02          True   11.70s
+rt-test-6170   Data2txt      1   966    0.796332    0.791174   5.16e-03          True    6.48s
+rt-test-15106  QA            1   841    0.892341    0.895369   3.03e-03          True    5.65s
+rt-test-7982   Data2txt      0   917    0.727025    0.729759   2.73e-03          True    6.17s
+rt-test-16905  QA            0   730    0.099543    0.099363   1.80e-04          True    4.71s
+rt-test-4480   Summary       0   768    0.187420    0.195519   8.10e-03          True    5.09s
+rt-test-5850   Data2txt      0  1115    0.191725    0.194418   2.69e-03          True    7.51s
+rt-test-12019  QA            0   810    0.041074    0.041011   6.29e-05          True    5.46s
+
+max abs diff 3.00e-02
+RESULT: FAIL — the CLI does NOT reproduce the evaluated model's recorded predictions within 0.001.
+
+====================================================================================================
+EXTENSION (post hoc; added after the 10-item gate above failed its declared tolerance)
+200 more RAGTruth-test items (seed 20261015, disjoint from the 10 above), run end-to-end through `judge_cli.py --batch` with the exact eval requests.
+|p_cli - p_recorded(seed 6)|: median 0.0053, mean 0.0095, p95 0.0322, max 0.0918; within 1e-3: 25/200; within 0.01: 142/200
+verdict flips at 0.5: 0/200
+on these 200 items: AUROC cli 0.8947 vs recorded 0.8946; F1 cli 0.7500 vs recorded 0.7500
+identity check (mean |p_cli - p_recorded(seed s)|, same items):
+  seed 0: 0.0627
+  seed 1: 0.0780
+  seed 2: 0.0570
+  seed 3: 0.0675
+  seed 4: 0.0669
+  seed 5: 0.0592
+  seed 6: 0.0095   <- the checkpoint the CLI loads
+  seed 7: 0.0597
+
+SUMMARY
+- Declared gate (|dp| <= 1e-3 on 10 items): FAIL. I am leaving it as FAIL rather than widening the tolerance after the fact.
+- What is established instead:
+  * The CLI loads exactly the evaluated checkpoint: sha256 above, epoch 9, val KL 0.212357. That is the best-val-KL checkpoint, per the paper's selection rule.
+  * Its outputs are closest to recorded seed 6 by a factor of 6 or more: mean gap 0.0095, vs 0.057-0.078 for every other seed.
+  * Verdicts agree on 210/210 test items. On the 200 extension items, AUROC is 0.8947 vs 0.8946 recorded and F1 is identical.
+- Source of the residual drift (demo/DIAGNOSE.txt): CPU inference here is bit-deterministic. Changing the thread count gives 0 change, and replaying the eval's micro-batch pairing gives <= 3e-4.
+  So the drift is GPU (RTX 4090, torch 2.6 cu124) vs CPU (torch 2.14) arithmetic. It passes through BitNet's per-token int8 activation
+  rounding in every linear layer, and through the fp8 cache rounding, which alone moves outputs by up to 0.008. I am stating this as the
+  likely mechanism; I did not isolate it further, because that would need the GPU or the destroyed eval cache.
+- Practical meaning: P(hallucinated) from this CLI is the evaluated model to within ~0.01 typical (p95 0.03, max 0.09 seen), not bit-exact.
+
+CORRECTION (2026-10-16, baseline study, baselines/BASELINES_REPORT.md): the "GPU-vs-CPU arithmetic" explanation above is REFUTED. Seed 6 was re-run on an RTX 4090 with the round-4 eval's own stack (torch 2.6.0 cu124, transformers 5.18.0, same code path; baselines/run_ours_gpu.py). Against the stored eval predictions on 750 RAGTruth-test items it drifts by the same amount as the CPU: median |dp| 0.0056, max 0.117, 8/750 verdict flips. The drift appears on any re-execution, not specifically on CPU. Likely cause, not isolated: the eval predicted in padded micro-batches of 2, which changes kernel shapes, and BitNet's per-token int8 plus the fp8 cache rounding amplify the resulting tiny differences. What still stands: the CLI loads the evaluated checkpoint, is closest to seed 6 by ~6x, and agrees on verdicts for ~99% of items.

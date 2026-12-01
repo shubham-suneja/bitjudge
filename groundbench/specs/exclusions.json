@@ -1,0 +1,47 @@
+[
+ {
+  "source_id": "arxiv:2610.01603",
+  "claim": "The open-source U-Sonic ultrasound transmit peripheral costs only about 14% of the area of its host RISC-V system-on-chip.",
+  "reason": "Dropping '8-channel' is arguably still true for the host SoC described (it integrates 8 cores): could be grounded."
+ },
+ {
+  "source_id": "arxiv:2610.01654",
+  "claim": "For categorical survey items, the refreshment-sample model of panel conditioning reduces to a test of no conditioning.",
+  "reason": "'categorical items' vs 'item with all categories reported' is too fine a scope distinction to be a defensible label."
+ },
+ {
+  "source_id": "arxiv:2609.40140",
+  "claim": "Climatological distance from the training data drives CASPER's held-out error upward, raising RMSE by 2.95 for each unit of distance.",
+  "reason": "Source's own wording ('training periods should span the target climate', 'predicting unseen months') is already near-causal: could be grounded."
+ },
+ {
+  "source_id": "arxiv:2610.01623",
+  "claim": "The TinyProbe wearable ultrasound system achieves error-free multi-wire SPI readout at serial clock frequencies up to 66 MHz.",
+  "reason": "Excerpt says the integrated system was verified at 5 MHz and names the SiWG917 as the bottleneck: could be read as contradicted."
+ },
+ {
+  "source_id": "local:kaggle_result:2",
+  "claim": "Moving the fly reservoir's T4 training from batch 16 to batch 32 is the single highest-leverage change available, finishing 5,000 iterations in roughly 1.0 hour instead of 1.74 hours.",
+  "reason": "Dropped caveat (re-tuning lr/scale) doesn't change the claim's truth; the rest is stated verbatim: effectively grounded."
+ },
+ {
+  "source_id": "local:flyspeak_phase2_result:1",
+  "claim": "The flyspeak frozen reservoir shows strong agreement with the Brian2 spiking model, with a Spearman correlation of 0.607 between the two models' sugar-driven neuron activity.",
+  "reason": "'strong' is the source's own word; dropping 'for a rate approximation' is too subtle to defend as weakened."
+ },
+ {
+  "source_id": "local:flyspeak_phase3b_result:2",
+  "claim": "Degree-matched shuffled brains are at least as good as the fly connectome as language reservoirs, regardless of corpus, input-output pairing or training budget.",
+  "reason": "Excerpt says the claim 'does not generalise beyond' these settings: borderline contradicted."
+ },
+ {
+  "source_id": "local:flyevo_phase2_result:1",
+  "claim": "In flyevo's rate-blind probe, the fly connectome and all the degree-matched null brains keep the body flying for the full 5 seconds, with tilt between 3.7° and 6.1°.",
+  "reason": "Reading depends on whether the claim implies all gains; excerpt says nulls collapse at g>=2.57: ambiguous."
+ },
+ {
+  "source_id": "local:sim_results:2",
+  "claim": "At a 1e-5 fault rate, a single faulty up_proj matrix in BitNet's layers 4–24 raises perplexity by 0.06 to 0.12, according to bitdram's layer map.",
+  "reason": "Excerpt states absolute values are ~1.7x low, so the claimed 0.06-0.12 cost is arguably contradicted."
+ }
+]

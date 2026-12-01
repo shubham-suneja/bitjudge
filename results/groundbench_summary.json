@@ -1,0 +1,31 @@
+{
+ "n_cases": 412,
+ "n_sources": 81,
+ "by_label": {
+  "unsupported": 104,
+  "weakened": 136,
+  "grounded": 98,
+  "contradicted": 74
+ },
+ "by_subset": {
+  "synthetic": 367,
+  "real": 45
+ },
+ "cases_by_split": {
+  "heldout_test": 219,
+  "distill_dev": 193
+ },
+ "sources_by_split": {
+  "heldout_test": 44,
+  "distill_dev": 37
+ },
+ "heldout_source_share": 0.5432098765432098,
+ "n_transforms": 16,
+ "blind_audit": {
+  "agree": 28,
+  "n": 30,
+  "source": "groundbench/SPOTCHECK.md"
+ },
+ "target_heldout_source_share": 0.6,
+ "source": "groundbench/groundbench.jsonl, sources.jsonl, README.md"
+}

@@ -1,0 +1,6 @@
+The tokenizer you are loading from 'microsoft/bitnet-b1.58-2B-4T' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+You don't have a GPU available to load the model, the inference will be slow because of weight unpacking
+wrapped linear modules: 14
+bitnet: lengths [892, 1089, 1703, 995, 1161, 700, 947, 1043, 1390, 1120, 1098, 1025, 1065, 1167, 1197, 1036, 861, 955, 1017, 1087] | min token cosine single 0.99914 | padded batch 0.99914
+GATE1 PASS
+exit bitnet 0

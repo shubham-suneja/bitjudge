@@ -1,0 +1,68 @@
+{
+ "seed": 1,
+ "best_val_kl": 0.22118108920114488,
+ "n_train": 16000,
+ "max_epochs": 1000,
+ "stop_rule": "plateau_plus",
+ "plateau_epoch": 4,
+ "stop_reason": "plateau_plus_1h",
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.23274658423425534,
+   "val_kl": 0.29780668947037164,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791532450.8
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.17179839001699437,
+   "val_kl": 0.264019284143753,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791534219.1
+  },
+  {
+   "epoch": 3,
+   "train_kd": 0.1514085085162251,
+   "val_kl": 0.24422119269770917,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791535984.6
+  },
+  {
+   "epoch": 4,
+   "train_kd": 0.14424639703614206,
+   "val_kl": 0.29234068002551794,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791537745.9
+  },
+  {
+   "epoch": 5,
+   "train_kd": 0.13882888721337705,
+   "val_kl": 0.2493604547962826,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791539506.7
+  },
+  {
+   "epoch": 6,
+   "train_kd": 0.12824374260087867,
+   "val_kl": 0.22118108920114488,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791541255.6
+  },
+  {
+   "epoch": 7,
+   "train_kd": 0.12653832096721523,
+   "val_kl": 0.23816564585824646,
+   "partial": true,
+   "steps": 105,
+   "t": 1791541368.7
+  }
+ ],
+ "base_fingerprint_unchanged": true
+}

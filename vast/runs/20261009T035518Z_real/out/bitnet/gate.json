@@ -1,0 +1,10 @@
+{
+ "arm": "bitnet",
+ "seed": 0,
+ "best_epoch": 4,
+ "val_kl": 0.21878051952755034,
+ "n": 300,
+ "auroc_rt_val": 0.8528506787330317,
+ "threshold": 0.85,
+ "PASS": true
+}

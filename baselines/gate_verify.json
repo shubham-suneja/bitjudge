@@ -1,0 +1,75 @@
+{
+ "llama3.2-3b": {
+  "checked_utc": "2026-10-16T13:46:21Z",
+  "file": "config.json",
+  "diff_official_vs_used": {}
+ },
+ "gemma2-2b": {
+  "checked_utc": "2026-10-16T13:46:27Z",
+  "config.json": {},
+  "generation_config.json": {}
+ },
+ "llama3.1-8b": {
+  "checked_utc": "2026-10-16T14:11:31Z",
+  "file": "tokenizer_config.json (chat template)",
+  "rendered_equal": "40/40",
+  "official_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nYou will be given a CONTEXT and a RESPONSE that was written from",
+  "used_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nYou will be given a CONTEXT and a RESPONSE that was written from"
+ },
+ "full_check": {
+  "utc": "2026-10-16T14:14:12Z",
+  "llama3.2-1b": {
+   "files_vs_official": {
+    "config.json": "identical",
+    "generation_config.json": "identical",
+    "model.safetensors": "identical",
+    "special_tokens_map.json": "identical",
+    "tokenizer.json": "identical",
+    "tokenizer_config.json": "identical"
+   },
+   "token_ids_equal": "3150/3150"
+  },
+  "llama3.2-3b": {
+   "files_vs_official": {
+    "config.json": "differs",
+    "generation_config.json": "differs",
+    "model-00001-of-00002.safetensors": "identical",
+    "model-00002-of-00002.safetensors": "identical",
+    "model.safetensors.index.json": "identical",
+    "special_tokens_map.json": "identical",
+    "tokenizer.json": "identical",
+    "tokenizer_config.json": "identical"
+   },
+   "token_ids_equal": "3150/3150"
+  },
+  "gemma2-2b": {
+   "files_vs_official": {
+    "config.json": "differs",
+    "generation_config.json": "differs",
+    "model-00001-of-00002.safetensors": "identical",
+    "model-00002-of-00002.safetensors": "identical",
+    "model.safetensors.index.json": "identical",
+    "special_tokens_map.json": "identical",
+    "tokenizer.json": "identical",
+    "tokenizer.model": "identical",
+    "tokenizer_config.json": "identical"
+   },
+   "token_ids_equal": "3150/3150"
+  },
+  "llama3.1-8b": {
+   "files_vs_official": {
+    "config.json": "identical",
+    "generation_config.json": "identical",
+    "model-00001-of-00004.safetensors": "identical",
+    "model-00002-of-00004.safetensors": "identical",
+    "model-00003-of-00004.safetensors": "identical",
+    "model-00004-of-00004.safetensors": "identical",
+    "model.safetensors.index.json": "identical",
+    "special_tokens_map.json": "identical",
+    "tokenizer.json": "identical",
+    "tokenizer_config.json": "differs"
+   },
+   "token_ids_equal": "3150/3150"
+  }
+ }
+}

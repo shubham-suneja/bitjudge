@@ -1,0 +1,342 @@
+{
+ "reverse_fit_test_eval_dev": {
+  "T": 0.3777559520433883,
+  "bias": [
+   4.91,
+   6.59,
+   6.51
+  ],
+  "dev_raw": {
+   "n": 193,
+   "accuracy": 0.5854922279792746,
+   "macro_f1": 0.6118,
+   "ece": 0.17037970649567785,
+   "brier": 0.5910643132160054,
+   "nll": 1.0025671252749722,
+   "mean_confidence": 0.6975321608883318
+  },
+  "dev_recal": {
+   "n": 193,
+   "accuracy": 0.8082901554404145,
+   "macro_f1": 0.8248500000000001,
+   "ece": 0.07104442690122283,
+   "brier": 0.29746771923034515,
+   "nll": 0.5353063519689647,
+   "mean_confidence": 0.7610633647365772
+  }
+ },
+ "test_recal_ci95": {
+  "accuracy": [
+   0.7418,
+   0.8325
+  ],
+  "macro_f1": [
+   0.7508,
+   0.838
+  ],
+  "ece": [
+   0.0671,
+   0.1388
+  ],
+  "brier": [
+   0.264,
+   0.3852
+  ]
+ },
+ "real_raw": {
+  "n": 45,
+  "accuracy": 0.7777777777777778,
+  "macro_f1": 0.6107,
+  "ece": 0.09764751522803067,
+  "brier": 0.36409338725078333,
+  "nll": 0.6988453709792091,
+  "mean_confidence": 0.730595870135381
+ },
+ "real_recal": {
+  "n": 45,
+  "accuracy": 0.6888888888888889,
+  "macro_f1": 0.5913,
+  "ece": 0.11190283754321476,
+  "brier": 0.42192718759029846,
+  "nll": 0.8735565680119475,
+  "mean_confidence": 0.7476434201736167
+ },
+ "real_recal_preds": [
+  [
+   "real-16",
+   "grounded",
+   "weakened",
+   0.45
+  ],
+  [
+   "real-34",
+   "weakened",
+   "grounded",
+   0.87
+  ],
+  [
+   "real-26",
+   "grounded",
+   "grounded",
+   0.87
+  ],
+  [
+   "real-36",
+   "unsupported",
+   "unsupported",
+   0.89
+  ],
+  [
+   "real-32",
+   "grounded",
+   "unsupported",
+   0.66
+  ],
+  [
+   "real-25",
+   "grounded",
+   "weakened",
+   0.61
+  ],
+  [
+   "real-38",
+   "unsupported",
+   "unsupported",
+   0.73
+  ],
+  [
+   "real-01",
+   "weakened",
+   "weakened",
+   0.78
+  ],
+  [
+   "real-21",
+   "unsupported",
+   "weakened",
+   0.49
+  ],
+  [
+   "real-15",
+   "unsupported",
+   "contradicted",
+   0.36
+  ],
+  [
+   "real-39",
+   "grounded",
+   "grounded",
+   0.86
+  ],
+  [
+   "real-00",
+   "weakened",
+   "grounded",
+   0.5
+  ],
+  [
+   "real-02",
+   "grounded",
+   "grounded",
+   0.9
+  ],
+  [
+   "real-05",
+   "grounded",
+   "weakened",
+   0.78
+  ],
+  [
+   "real-10",
+   "grounded",
+   "grounded",
+   0.66
+  ],
+  [
+   "real-08",
+   "weakened",
+   "weakened",
+   0.59
+  ],
+  [
+   "real-20",
+   "grounded",
+   "grounded",
+   0.75
+  ],
+  [
+   "real-03",
+   "grounded",
+   "weakened",
+   0.7
+  ],
+  [
+   "real-40",
+   "unsupported",
+   "unsupported",
+   0.83
+  ],
+  [
+   "real-41",
+   "unsupported",
+   "weakened",
+   0.52
+  ],
+  [
+   "real-37",
+   "grounded",
+   "grounded",
+   0.95
+  ],
+  [
+   "real-29",
+   "grounded",
+   "grounded",
+   0.64
+  ],
+  [
+   "real-31",
+   "grounded",
+   "grounded",
+   0.86
+  ],
+  [
+   "real-19",
+   "grounded",
+   "grounded",
+   0.75
+  ],
+  [
+   "real-28",
+   "contradicted",
+   "contradicted",
+   1.0
+  ],
+  [
+   "real-35",
+   "unsupported",
+   "unsupported",
+   0.96
+  ],
+  [
+   "real-43",
+   "grounded",
+   "grounded",
+   0.44
+  ],
+  [
+   "real-06",
+   "contradicted",
+   "unsupported",
+   0.68
+  ],
+  [
+   "real-11",
+   "contradicted",
+   "weakened",
+   0.98
+  ],
+  [
+   "real-18",
+   "grounded",
+   "grounded",
+   0.87
+  ],
+  [
+   "real-13",
+   "grounded",
+   "grounded",
+   0.68
+  ],
+  [
+   "real-23",
+   "grounded",
+   "grounded",
+   0.91
+  ],
+  [
+   "real-27",
+   "grounded",
+   "grounded",
+   0.84
+  ],
+  [
+   "real-22",
+   "contradicted",
+   "contradicted",
+   0.94
+  ],
+  [
+   "real-24",
+   "grounded",
+   "grounded",
+   0.79
+  ],
+  [
+   "real-42",
+   "unsupported",
+   "unsupported",
+   0.96
+  ],
+  [
+   "real-33",
+   "grounded",
+   "grounded",
+   0.87
+  ],
+  [
+   "real-44",
+   "grounded",
+   "grounded",
+   0.89
+  ],
+  [
+   "real-09",
+   "grounded",
+   "grounded",
+   0.71
+  ],
+  [
+   "real-30",
+   "grounded",
+   "contradicted",
+   0.55
+  ],
+  [
+   "real-14",
+   "grounded",
+   "grounded",
+   0.5
+  ],
+  [
+   "real-17",
+   "grounded",
+   "weakened",
+   0.81
+  ],
+  [
+   "real-07",
+   "grounded",
+   "grounded",
+   0.89
+  ],
+  [
+   "real-12",
+   "weakened",
+   "weakened",
+   0.91
+  ],
+  [
+   "real-04",
+   "grounded",
+   "grounded",
+   0.47
+  ]
+ ],
+ "prior_80pct_grounded": {
+  "weighted_accuracy": 0.7904869510100899,
+  "flag_precision": 0.5170231251996326,
+  "flag_recall": 0.8738714337305886,
+  "false_flag_rate_on_grounded": 0.20408163265306123
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "seed": 3,
+ "best_val_kl": 0.26501594732205075,
+ "n_train": 24,
+ "max_epochs": 3,
+ "stop_rule": "plateau_plus",
+ "plateau_epoch": null,
+ "stop_reason": "max_epochs",
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.25604797651370365,
+   "val_kl": 0.27270552376285195,
+   "partial": false,
+   "steps": 3,
+   "t": 1791553146.2
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.23611558989311257,
+   "val_kl": 0.26797178387641907,
+   "partial": false,
+   "steps": 3,
+   "t": 1791553149.0
+  },
+  {
+   "epoch": 3,
+   "train_kd": 0.23394427386422953,
+   "val_kl": 0.26501594732205075,
+   "partial": false,
+   "steps": 3,
+   "t": 1791553151.9
+  }
+ ],
+ "base_fingerprint_unchanged": true
+}

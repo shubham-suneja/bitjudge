@@ -1,0 +1,42 @@
+{
+ "stats": {
+  "val": {
+   "cached": 493,
+   "of": 493,
+   "seconds": 51.9,
+   "stopped": null
+  },
+  "gate": {
+   "cached": 2974,
+   "of": 2974,
+   "seconds": 313.6,
+   "stopped": null
+  },
+  "rt": {
+   "cached": 2700,
+   "of": 2700,
+   "seconds": 282.9,
+   "stopped": null
+  },
+  "gb": {
+   "cached": 412,
+   "of": 412,
+   "seconds": 40.8,
+   "stopped": null
+  },
+  "platt": {
+   "cached": 300,
+   "of": 300,
+   "seconds": 32.1,
+   "stopped": null
+  },
+  "train": {
+   "cached": 14000,
+   "of": 14000,
+   "seconds": 1565.3,
+   "stopped": null
+  }
+ },
+ "gb": 53.71,
+ "dstar": 15
+}

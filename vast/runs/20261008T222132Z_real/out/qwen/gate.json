@@ -1,0 +1,10 @@
+{
+ "arm": "qwen",
+ "seed": 0,
+ "best_epoch": 1,
+ "val_kl": 0.3135793509177153,
+ "n": 300,
+ "auroc_rt_val": 0.741764705882353,
+ "threshold": 0.85,
+ "PASS": false
+}

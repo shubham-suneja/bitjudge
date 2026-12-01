@@ -1,0 +1,282 @@
+prereg frozen 2026-10-03T04:31:46Z, before first Clef call on the benchmark
+a8564d4b601da3982851fb5f5395057fad32d1c1604681bce9c3a26579e19c4a  groundbench/README.md
+0f079018a816423d1841c425c610c4441ce59ca4c7045e864a6e41c35726fe11  groundbench/AUTHORING.md
+c6e132f03b991f0faa8880fdfc1ffc9c28ec4def8be13045473b930f73bc3f8c  run_clef.py
+dc7d94ca0954d148db84779d07ae66bf20247b24eb08a8b7679dcbe25e7a73f8  evaluate.py
+3223f78cdb98eb77bc7becab7c0d1b25b96a7c23342c79592c76dec9c409296e  groundbench/groundbench.jsonl
+f94d71a3f3e163a2bd0f521b9be18b86f4a078e0d1dcf5394075c893e55d339e  groundbench/artifact_probe_oof.jsonl
+amendment 2026-10-03T04:33:16Z: evaluate.py + without_drop_caveat sensitivity after blind audit; no Clef predictions read yet
+37856f65c3c780c61fd74905c2b22516c57fed4e81296bfe9a6fa1afc6fc04ab  evaluate.py
+249128c907f8176be22bcde605a84a1ff4e74f0788bce2315b9bd1023a8a3e3f  groundbench/SPOTCHECK.md
+teacher recal frozen 2026-10-03T13:10:30Z before any 27B heldout_test call
+1b8c6955f8d92dbac066812c11d8f0ced4fdd92f4410b8ccf5ce402a3c00dd13  teacher/recal_27b.json
+e275755b30c1970fd79d214658b1969106598c75a58cff796704b8b227048b88  teacher/freeze_recal.py
+phase3 prereg 2026-10-03T13:11:55Z before 27B heldout_test / RAGTruth calls
+6d1c3e7af3c27b0726f68f6ba7b41b61c814486eb17929a7cf3d5d3b3fd770b7  PHASE3_PREREG.md
+freeze_recal.py edited 2026-10-03T13:43:38Z: scipy import made lazy, no numeric change (recal_27b.json unchanged)
+ca365be0a6b219aa5029cbfb64fb432605132406fbed836c9f98ee3ded19f850  teacher/freeze_recal.py
+1b8c6955f8d92dbac066812c11d8f0ced4fdd92f4410b8ccf5ce402a3c00dd13  teacher/recal_27b.json
+phase3 addendum A (RAGTruth protocol pinned) 2026-10-03T13:47:13Z before first RAGTruth call
+03b925b88a363a8cb45e8115a61af5cdbd32b719cf05ba6874b2480f718db0f7  PHASE3_PREREG.md
+95648f14d75174124fbeea82302466ae29151e1c1bef877515d6fad200aca31c  ragtruth/di_adapter.py
+phase3 addendum B (S3 budget/dtype rules) 2026-10-03T21:35:53Z before any student GPU run
+d65cd5bc52cc1f897b0f63987a0a41544bdaceb779df251486606b7d62439e34  PHASE3_PREREG.md
+5b57ef20df0e75ac59f9af213e70af3b01e6fbd2512d3b142bcc7e370983bc38  student/run_student.py
+2274504c36211556701b76b54d01afcaddbae36c30b9231a839cd1545cecdbaa  student/student.py
+platt recal frozen 2026-10-03T23:39:03Z (fit on train platt slice only)
+2a922fd83bf3277bcf411d5308085e97bd17d99be692d36897060776be3e895d  teacher/platt_27b_ragtruth.json
+3d4d82e5d76c5f847975ee943a8802d6b2dfa63fe765fde20b4d08dd1e8348de  teacher/fit_platt.py
+run_student.py fixed (agree stage OOM: separate GPUs) 2026-10-03T23:47:57Z; rules unchanged
+d0a1a20dde9bd6d4d9fc643d31fd51d71d81b049cb851cbf4e6365ddcf8a4b66  student/run_student.py
+phase3 addendum C 2026-10-04T02:47:53Z before S3 v4
+d0bdb74626a232f83ae8be5364d2b93a52856d35800786d0286ca461cd4df951  PHASE3_PREREG.md
+5a09c3f70f5e0696483b16982cf370afc6f04d806c2ea403e2f91376ca91101f  student/run_student.py
+round-2 FOLLOWUP_BRIEF pre-registered 2026-10-04T15:06:46Z (planning only; nothing launched)
+6fac30209ee2d86413c1516c309386fc5cefce83df71954134f30d50ad058fc7  FOLLOWUP_BRIEF.md
+round-2 implementation frozen 2026-10-04T18:48:46Z (CPU-smoked both arms; dataset bitjudge-r2-data uploaded; NO kernel pushed)
+4d7022e8a9dd86af8adddf9ac416121ad690d99473fa6adb9f9f09ae9cfd1a2d  student/r2_student.py
+26ebadb3ccfd39567295d9c6b653f212308200433006263289db2557b2918061  student/r2_run.py
+b6c7050d934e686cf2ced2b246f4ba916b09b30b35b9dcdfd8075dec10665cc2  kaggle/make_r2_notebook.py
+53f6a58575269fb7be4f5d2ffcef55136db5d85d4f624d51518f458f6ec6384e  kaggle/notebook_r2_ternary/bitjudge_r2_ternary.ipynb
+58f5fe627b805926e965008abadfeed70efde3077d6c73249f83cdd4edd55781  kaggle/notebook_r2_control/bitjudge_r2_control.ipynb
+98cfcd36b6655b817c57e01c935c90715d70719dff33eb33b4b1989bcf7e30d0  kaggle/launch_r2.sh
+a41bbe6f9c4e8278aba6773815d5cf4f7e5c04b009646aa20c13a43be844fc4f  kaggle/fetch_r2.sh
+dce614506fbd14ac3593d7786c235498b5bc83753e2f2f7a3224d8ba210abf3f  eval_round2.py
+c263c3452a2a249e7119607801e4f361355a9ff7e9921971e16f20527e8468a0  kaggle/r2_dataset/st_eval_platt.jsonl
+9361a8466cba113141530d5c9e068e8a908004569831b5c9f15bc613f07d7012  kaggle/r2_dataset/gold_rt_val.json
+FOLLOWUP_BRIEF addendum R2-A 2026-10-07T19:20:25Z (before relaunch)
+7917a95efc2a21a83e20ecbf6c24cadc37cc1fb7b90fa5071571e7f365ca974a  FOLLOWUP_BRIEF.md
+round-2 R2-A implementation frozen 2026-10-08T04:25:07Z (v2 smoke battery 5/5 passed; relaunch both arms per operator)
+8cf90fac66c1cc1fb5aafd69309ab4285d651f70519e0b5300b724026c9f330f  student/r2_student.py
+f9bfecdbbe3bac734fe613e2e9d312bb9ce9a1ccda2d440ae3ed6ae5379dcb6d  student/r2_run.py
+665d1759b755856379adb3453007f6ea765a5ff73839ed87ff61a031fb0f34cc  kaggle/make_r2_notebook.py
+a5704a49bbd569176c58a27b68f9a8c0aac3a52d16428648eda099ab16f86195  kaggle/notebook_r2_ternary/bitjudge_r2_ternary.ipynb
+e2cc10bfecf50c184f810bc1a55fdace70254ef63781d5b41623ed2e6d1f0445  kaggle/notebook_r2_control/bitjudge_r2_control.ipynb
+round-3 FOLLOWUP_R3_BRIEF pre-registered 2026-10-08T12:51:27Z (planning only; nothing launched)
+7c79ebe20a50806bc18aa5fe259213d0a0668bc8716281e6291c5bc904ccff66  FOLLOWUP_R3_BRIEF.md
+R3 addendum R3-A (hybrid platform) 2026-10-08T16:42:43Z before any round-3 launch
+b3d85c67ff92fb9fa94fe8cadd7002d335c9514378c4428bbd0ce2c2bde47da6  FOLLOWUP_R3_BRIEF.md
+5a1d3d176f2bd184db28a34c548f58ac5e719ddfd9a70089fe146d4288996502  kaggle/dataset/di_resp2a.jsonl
+362b61252d224305efc8ab549bd98613d8b0fe0c8302f3fd769cc0d2a85e52f8  kaggle/dataset/di_resp2b.jsonl
+r3 dataset frozen 2026-10-08T22:21:32Z before vast real run
+e2aee137dc145f4ca7a4e008c3fe3cdc514c0c4cf4dd79eece9bfe72d3bcd721  kaggle/r3_dataset/st_train.jsonl
+a908c08b03578655735f4e92beed624b10f6c2ab64f6620baa4a71faa6e4dfa6  student/r3_run.py
+eab6c9c6318d61afcc7d4058ea195d0d7bcc545da8efe85e9e032a4e79955672  student/r3_student.py
+d73f9e5eab8552ca7f30469b40b8cf8822236a325981b5a32bdccb84baf4d2f2  vast/r3_job.sh
+c2bba7195b5503a0ba6cf237b989595a48fcfb4ef0aa86e01ee29714aedabada  vast/vast_r3.sh
+round-3 run-1 bug fixes 2026-10-09T01:50:39Z (budget x2 removed; arm budgets 2.2/3.2h; ssh detach + RUNNING check); recipe unchanged; rerun NOT launched
+a4d0def70081b1b1a37e821b29569d302073305b717062cc9dfcda4a63e6ab71  student/r3_run.py
+7259ceb1b378320111b9bfb49c5965eb8b4f460fa97cadf6725576a01afd5d0f  vast/r3_job.sh
+5221cb338956c5192c9a7ac606abbda9fe749721a99b7d7e7596e149f9d96c1b  vast/vast_r3.sh
+45c697de0408da67c0855c71c1d9bfccb168222e27a263da5978b1c4609907c3  ROUND3_RESULT.md
+R3 addendum R3-B (stopping rule: plateau + 1h; 8h cap) 2026-10-09T03:55:13Z before corrected rerun
+b9a3d204b82a41606313ec628c730838176b77c950346c612dd5c080612a6a68  FOLLOWUP_R3_BRIEF.md
+0025670e39dec5f817f9771be6fc741d435bbad82008be81fa143d2e3885dc1d  student/r3_run.py
+eab6c9c6318d61afcc7d4058ea195d0d7bcc545da8efe85e9e032a4e79955672  student/r3_student.py
+105be1ee2710b4cd7e256f75deb5cd2b02334889d124fb8205687ac2f50effcf  vast/r3_job.sh
+546cab60a8cc5128977a15bf869c1ad782c821dfe266e7db74d1fec9bb5cd45a  vast/vast_r3.sh
+e2aee137dc145f4ca7a4e008c3fe3cdc514c0c4cf4dd79eece9bfe72d3bcd721  kaggle/r3_dataset/st_train.jsonl
+addendum R3-C (wall caps removed, live run) 2026-10-09T04:27:41Z
+97fa2f5f9f051ebd0de01475157953c8c29e6ff3cea2668dc3f2918dc41050ce  FOLLOWUP_R3_BRIEF.md
+f3bba15bc625959717dd89ab6f14ec6a06dcc5a915ba99d5b27cd324584cf571  student/r3_run.py
+5732ef32433c92990ab4e1a6458833b18f1b23ec270d41f778a549a2b7bf3a0a  vast/vast_monitor.sh
+addendum R3-C continuation procedure (operator option a) 2026-10-09T05:33:54Z
+c69c3eb191bb307a81eaee01ac830328aaceb3a670974f43a956fbfeb73006af  FOLLOWUP_R3_BRIEF.md
+eacaa0f5298058c9fcf9acd206fcdb7616ab45e421ba2cf33e4a687a0f1ca0dd  student/r3_run.py
+b65363c4d2ff006c4d830a7b78fd82bbe1598234c35ea5ea2bedd20fb2b4c678  student/r3_continue.py
+8a9d3b05a86c5c33f00e25e081803ba1da8e9649c783c9f8599503eb53009190  vast/r3_continue.sh
+4f8122e16a7250b8095ffa0fb2921ce3e3541ecdb92310993a6a4103fefa582e  vast/vast_monitor.sh
+ROUND4_BRIEF pre-registration 2026-10-09T13:32:33Z (before any round-4 training or result)
+3c7901c68a83497b8b2de04b10a9c44e230f281a81801f6ffb6037548422eec4  ROUND4_BRIEF.md
+1193e6babc41b5eda1d7623d90094e7fb1f6212cd1679556017a43ad79b90c4a  kaggle/r4_dataset/st_train.jsonl
+aa33b47502a8ca19272cd735db6081ea52d9cd9c056cdbac9ca94ba2be5db17d  kaggle/r4_dataset/st_eval_gate.jsonl
+c839f1281763cbc9c2b660a65495d18a1b35179e26f17d87bd3325b529c97c41  kaggle/r4_dataset/gold_gate.json
+f89e4e9d254af6b768e2e7d7a8f98ec0680470f098b52e866793f185c1e68b0d  kaggle/r4_dataset/gate_sources.json
+e2860ced554b7c40800d2448f5e7cd699e9f63beade621a2739ea95be5ca5fa6  kaggle/r4_dataset/r4_data_meta.json
+2687dde417f21df42643f4131441a002d2ea5010ed6cbc3ee1ae6f0a9d9ff986  student/build_r4_data.py
+b7e0b7a5f2848ca96a9f83b650c45ed86094814e15a3932bea4dff8e4f8e1afd  student/r4_run.py
+eab6c9c6318d61afcc7d4058ea195d0d7bcc545da8efe85e9e032a4e79955672  student/r3_student.py
+a0debe32aa370529e412a985d89cbb96cf0c15f243a29139fd9cdf7572ee8ae8  vast/r4_job.sh
+00051012ede72a6f071fac061242bbcbaff427df014f077150eca76da024ca2b  vast/vast_r4.sh
+83e046dce6fd80f8ef67c62ca12086ad94ad9f725ca6983178cd21e6e9c6836c  vast/vast_monitor_r4.sh
+099d2523a9220651fc8661a5401dccb5b488028b6af7e2fc97cf697b35e08730  eval_round4.py
+round-4 launch code (post-smoke) 2026-10-09T13:59:30Z — smokes: CPU r4_run qwen incl. kill-after-plateau+resume (outage 54 s excluded: OK); vast smoke inst 55030017 both arms seeds 2,3 DONE, destroyed ($0.07). Deviation: no separate BitNet CPU smoke (BitNet passed end-to-end on the vast GPU smoke; plateau/resume code is arm-independent). Monitor change since brief hash: rsync code 24 + *.tmp exclusion (pull bookkeeping only)
+b7e0b7a5f2848ca96a9f83b650c45ed86094814e15a3932bea4dff8e4f8e1afd  student/r4_run.py
+eab6c9c6318d61afcc7d4058ea195d0d7bcc545da8efe85e9e032a4e79955672  student/r3_student.py
+a0debe32aa370529e412a985d89cbb96cf0c15f243a29139fd9cdf7572ee8ae8  vast/r4_job.sh
+00051012ede72a6f071fac061242bbcbaff427df014f077150eca76da024ca2b  vast/vast_r4.sh
+8c2d57cf2629a22f737d1b081c5ab0b8acf5b320a17163ef9daf10f771cbb25b  vast/vast_monitor_r4.sh
+099d2523a9220651fc8661a5401dccb5b488028b6af7e2fc97cf697b35e08730  eval_round4.py
+round-4 REAL LAUNCH 2026-10-09T14:16:13Z: inst 55033511 s0-1 $0.4444/h m31027; 55034278 s2-3 $0.4311/h m9586; 55034605 s4-5 $0.4548/h m16346 (rel .9908); 55035690 s6-7 $0.4415/h m21346. Driver change before s4-5/s6-7 launch: fall back to next-cheapest offer on no_such_ask (offer selection only)
+8b4a63518ed2c348bd65e56461fc29e30e81271ade4470b78d6be2767878e4f0  vast/vast_r4.sh
+round-4 per-instance VERIFIED teardown (Shubham 18:43 CEST) installed 2026-10-09T16:46:20Z: monitors restarted on all 4 live instances (training untouched); destroy only after verify_r4_pull.py passes
+574f67b4a77c51b000ad5acc4af1e72e3a98080ef376b909b84f4e95a2a72017  vast/vast_monitor_r4.sh
+fd6f47b5c71cd9dd956c56c41b61b873b023a3bb6d0ad8799d2fa59aaf1ae218  vast/verify_r4_pull.py
+round-4 gate frozen 2026-10-09T20:37:20Z (before any test metric)
+a82415ee65f0def597f160f67b3defd45bd12d238a5ec1dad51175453d85fcdb  results/round4_gate.json
+ROUND4_RESULT written 2026-10-09T20:39:35Z
+468183f6b4fbf75cdc100e66408defc86d63251a0e304006acb91afb29b3f2f2  ROUND4_RESULT.md
+2bb32ca43a2d4d4b10df8f6d2f4b63368f13b4b9d59f9f34c00f40eb12b65c83  results/round4_metrics.json
+round-5 CLOSED PRE-LAUNCH 2026-10-13T02:26:26Z (Shubham 2026-10-13 'Close now' after dtype smoke: bf16 master weights unquantized ppl 18031 vs 41; no instance ever created) + REVIEW_EXTERNAL D1-D3 fixes
+931ae100e2e675cd2f179a0ab33835775453695da1e856f119e02b9666f1a45c  ROUND5_RESULT.md
+3aad5f0eae3808a0a69a22ab18131b559f6d3b7a9f95bf14beeabdaa322fd88a  student/r5_student.py
+0acdf56d8ceb25fb7f6dd2f0ff33a3e223b4217e1aa336dac86e7e0620d86d5c  student/r5_run.py
+70259aced92c7b405ea1d83455a5ea76709d108028a47523c841b9aa37312c42  student/r5_fidelity.py
+a57c4cfd5b232a690b4a9a591a83d2e3250549464406e47323a67f1d48705d90  student/r5_dtype_smoke.py
+43ff447738fb47521cfbc48e8fb0fc3b371776a7ccd7e295bd9382e222c16fc0  student/r5_ppl_check.py
+a17f3ead8a4a998b3641ac4f3d3f1c7b7e73286435bed5e26578847303c965f0  student/r5_ppl_variants.py
+6e3cce3c8ed0c818f77a0714c8890df4cbf0711439ea67c0cd1a3ca6efa2f661  results/round5_dtype_smoke.json
+75d1661b9f8554ff90923a2cb7559c16696448820310dcd6fd345089cb4d3d50  results/round5_ppl_check.json
+5b59c6caa0a7204c6d93c817051dbf8399c2c40034fb18cec1ce112f5fb0b81c  results/round5_ppl_variants.log
+b809425c15369024e27a838536a6eb6852ed91c135f2c50c2eb102dfaaca047b  round4_appendix.py
+5e750ac97d15c630bb379bea2c35baa254275d5cbb61e7deb739b0070da567e4  results/round4_metrics_appendix.json
+036b370bba6a6d41f5d37fd3eccba8b5bb8e29b5ad66bde13eda3e4aaea52741  ROUND4_RESULT.md
+paper draft v1 + paper stats 2026-10-13T02:40:08Z (recomputed from raw; no new experiments)
+9ac2069414d03b346daa740d9c44b70e8e232938b6417839fbfb9e5fb18359f8  results/paper_stats.json
+15890157864f1a225921f04e27b4f1ba1407d93e3e7b41f005f6c2309652d6ea  results/round5_weight_geometry.json
+f3613d97cc1aef3a712fe2acf10ef9e5ba2af536e768f1337fd012b1d02dd48f  student/r5_weight_geometry.py
+5867f1d60ac203879c866b04b6e21dc99cc80e25ca2abe1026d6578d514b18c3  paper/compute_paper_stats.py
+1c2df19b07be8242f0f27481ac644a1e6b3932cabb9ec683316130bb2a18c5de  paper/figures/make_figures.py
+bf7e85109d2ad971bdbc73802b2e5a246d27a203abb95492f54dda4c9d3b4787  paper/PAPER_PLAN.md
+paper draft v1 post-audit 2026-10-13T02:45:14Z (stats now order-independent bootstraps; ppl JSON key relabelled, values unchanged)
+224e0769a247d2fff821f1443a4c3fffe58c33cea68a731b2969685489590d6b  results/paper_stats.json
+af3ea9331d39556603c7b94ad21a4245d6714ff6c5035b38370d675b4bed19d6  results/round5_ppl_check.json
+f9905d939f6e6a664cb9280052fcec0881eaef29c16c93aac70ef22af4117ec8  paper/compute_paper_stats.py
+e661828ba4fb5b09d0f43838150135c2d5b38b718390b81827faec7b8f631d33  paper/main.tex
+6a36bfeac8c039c0931c0ec44e7bc83834ed96afb8abd8e4a0494748e60012e0  paper/refs.bib
+# 2026-10-13T04:12:07Z paper draft v2 (results-first rewrite per author feedback 06:00/06:02) + audit fixes
+46a8a5c96e55fef3a517a1f827fe4c80dd045f171d4cd4903dc4fe0aa9115716  paper/main.tex
+d8bf37f6564dbd13fbb602cc1ab05ca190ce34d126f377e8c402c4463113ca37  paper/refs.bib
+da745221998c09be317277b482c03c62d5c2dc1ef2a441956f5bb6a8adc651b9  paper/compute_paper_stats.py
+21fa6924c833a420eed677da8c36edb17fb1c5eef13fb3a5bab4e3355a42b90a  paper/figures/make_figures.py
+349ec3e6c21c727ed1f916b1f10cd4461c4f24602ac612b1b732bf742ccf18d8  results/paper_stats.json
+88206b0ea766d264b29b661ab4fb9b9a321443bed2b6e4c023f9053c3466f6a4  paper/PAPER_PLAN.md
+# baselines protocol frozen 2026-10-16T13:13:54Z (before any baseline model run)
+c850cd7762cb011421b2a2a531b4df341fb15e23a1eca8e04f9018a928fc37c8  baselines/PROTOCOL.md
+f0868206eb90480797a551305510426442a1d00678f938752ec6a286ca463571  baselines/subset.jsonl
+fad47612009d2c60f89c60f332a782d7259820eec9fc2a1236de85d452f2d042  baselines/platt.jsonl
+5a4137ebf2f8ecf1d636cb69584f7d58a7e670c1320612d8b108a76318908004  baselines/smoke.jsonl
+d950d17b9894df1acd82475c07adfc1c3bcb11dda5822b54a1827eeb6ea27057  baselines/make_subset.py
+616860a5c6974f6f995af9287ec9a2149ce48f862340a3f78340325ed2e49652  baselines/prompt.py
+e2b1864d84578e80e6c2868570cf94058648963776dcc3ade990cc37cb1ec450  baselines/run_baseline.py
+5a5d750b136154048b824dbc47715dd2585e1ba9c17bf2c26c650ab1998b9dc9  baselines/run_minicheck.py
+d17c717219f53b49c58d1423e9eeb351c92b6249ec8aa7d92b45facda5bd07d4  baselines/run_ours_gpu.py
+ae2e815a3fae6ed9e7f60561a11dc77911cd39494c4e0d70f3aa82dc162f859b  baselines/analyze.py
+b03cbb041231ab93cc3a39786c5654e8df07f339e65c4542fa1ea80ad9336464  baselines/weights_sha256.json
+cb53b42931fca5bc04b9b2dc8d4bd9dbdc1b4dba618cbf6c2c966cb8f54edcbe  baselines/official_revisions.json
+dc40b9d0dd956737d0473c9ca3c04b3b16c3c9a784011e4bf273173999f892d2  baselines/cost_rates.json
+# baselines amendment A1 2026-10-16T13:26:54Z (before any GPU run)
+0059f785ec271de1c724d5ea8434821b3fd324b269c1f69114b9bda89b92495b  baselines/PROTOCOL.md
+bc2b91c47f53d97da5d438d7c0eb6789f16c3400bf021813ebcb238dae150289  baselines/run_baseline.py
+5560be622da9c156dc60a4011d3a052d462621b8ce4ebfa9143a1f76e2011733  baselines/analyze.py
+49d8c0f28925663fabcf8d31ce80fdbc6dfe7c477958e7553c73b59a796b15e8  baselines/bl_job.sh
+0e734159f837b479444951346e670432d66f6744397e0d0d3f2de72501b86d19  baselines/check_rows.py
+2a46c8cfabbf0382c81f5dbd16d3238ccb818284565c9b58dedeb9f4691bf034  baselines/verify_bl_pull.py
+3b7406571fdf57b4918543ddc12a659a135573b799f255ba58f1808b9cb174ad  baselines/vast_bl.sh
+4a6744bacc7f53839f85c2b7fcbd9ae7faeb50308e0d838e703de4c919f74aca  baselines/vast_monitor_bl.sh
+# baselines amendment A2 2026-10-16T13:41:43Z (after failed GPU smoke, before any subset item)
+51b73f2a03031d5ce6c28ce9c9cc57ac32e194728b01e90c759b5ebef22d047a  baselines/PROTOCOL.md
+1409cee70ade3909d63be7c4b5467b9c92e67a04efde96a59685e1ac38552685  baselines/bl_job.sh
+# baselines amendment A3 2026-10-16T13:56:17Z (after failed GPU smoke 2, before any subset item)
+6c944e7c4ce3f54f37657e7ac4614c02adf04b5beb50cdcc28a1db846006ac41  baselines/PROTOCOL.md
+bd5c031f20e59fd92129ee6f89e911217fd6b60d138f939d97403debb31112f2  baselines/bl_job.sh
+# baselines amendment A4 2026-10-16T14:10:49Z (ours-gpu device fix; no baseline affected)
+60d32592657b27a32c88112c9b989c0c7a519b3be33d7dcdee5ee51fceedb934  baselines/PROTOCOL.md
+115ca664504eb1952ad14579f6be059a412f7e2dbebf9b228a4c0d090d965b69  baselines/run_ours_gpu.py
+3acc1e20ec2fd11122983e3fb9ef80312af93a6c092a82ee6454d4b3b9cb8cf1  baselines/bl_job_ours.sh
+b1bb307edbe5e5176e347d8e7f561ce0b752ca0450e549029e09beff3d8b99be  baselines/vast_bl.sh
+ed9f7628b339117acbec489394b0cabb32ddd0de617f450bfc67b9828fb464a8  baselines/vast_monitor_bl_v2.sh
+3b999a9e964b1332dccf56ba440fc708493a564cd6c6ffe247b574328ab7731b  baselines/verify_bl_pull.py
+b6943cb34ca281b022cbc529195850b6a75cf6ef0053475ae5ade77586c1b2fe  baselines/analyze.py
+# baselines amendment A5 2026-10-16T14:14:45Z (provenance verified vs official)
+1e37db135f7bc34a157ec49c95d593074cc2f82cf1d0e92f141bc56038c42288  baselines/PROTOCOL.md
+46a284de677470bec6be48e9fedcfe161eb81ac48981242d9bebe0e5d8a3c1ec  baselines/gate_verify.json
+585c1a4415fda4f7e39805306c8b9f97666789377eda0e7c2562a03b50a7d7c1  baselines/gate_poll.py
+# baselines amendment A6 2026-10-16T14:38:22Z (Phi Yes/No id fix; no completed output affected)
+a3036b36d97d2931b311a94bcac2f750d780f0588570f1d663ced02abe8f1fef  baselines/PROTOCOL.md
+2b57710a4179568f2a1ae080b8988ae4ade58b5e0174820f64e5dc7b7de67308  baselines/run_baseline.py
+ff8f02eca3024f697effc74b46977d483c3058d06a51bed4c47a474e9ba1bd70  baselines/bl_job_ours.sh
+5caa84e86b3a2685a67ce729678e08ccb91fecfc4217ec24d6446bc232a460db  baselines/verify_bl_pull.py
+bd2003adec2c44ce14984d05ed063987e16d595c3e290c8d249444adbc09799c  baselines/analyze.py
+# baselines amendment A7 2026-10-16T15:33:17Z (minicheck re-run after host offline)
+a1664a6c6da87a6dd69fcdcc02dbd9198f83e90814d84a06964eb4b79f870d97  baselines/PROTOCOL.md
+97e576a146ae4f04b04f539963086f958fdd7cbd2fab1445acf506b2db3078ca  baselines/bl_job_ours.sh
+2a3dc56e1638ce5d6b7a002eed77e7608eac80c8cd485a65ea9d7f348df8f371  baselines/verify_bl_pull.py
+967e27ca9a1aee599bebcc0dcfbdf40b954283630e25b5a405f6a6c81eef5848  baselines/analyze.py
+c05e425661eb061cc64aeabc21aa98854bbb65b6bd9feb4c3fb7531bc5f33824  baselines/vast_bl.sh
+7a924de55d845cf992e19fbc1bba8ee426f95700e37b27800936406204badc94  baselines/cost_guard5.sh
+# baselines A7 fix 2026-10-16T15:34:55Z (driver local-hash list uses $JOB; guard kill pattern) — launch attempt 56264066 aborted by ship check, destroyed, ~$0.01
+a5b4e3bba8ee2d3278f6e6b030ae4ba0c77fb1a1886810e94556248857629bf6  baselines/vast_bl.sh
+68f411a23704cfc72fb8fbdca94a35fe65e21aa5ae55a8cbefb9657ffe80e0dc  baselines/cost_guard5.sh
+# baselines results + report + paper integration 2026-10-16T16:22:53Z
+529ca04416d81836d8554a8c7fa1b1db802e6ec991dbee1820e73173a6483525  results/baselines_metrics.json
+63c74cbd5b43226032ef1141bfaffc610eb9d37d9c1172b3889d41af47f82ce9  baselines/BASELINES_REPORT.md
+423b8013249379646e75c774e1bf78305edd49dc2be5632dba3b8e414eadac1e  baselines/make_report.py
+3a61ff94805a129c8e6253b7466dde9d73daee12b86ebdb15e4d317b5867e894  paper/compute_paper_stats.py
+00a8b0ba3f4d6414e2e212d97bfa8e9473ccf93e842fd70802b599ec4dd0d676  paper/baselines_table.tex
+108175062fbd60f2e0bc92de9090397a6a6ab4cc882a01d74b1c9895dc9f01ae  paper/baselines_macros.tex
+23dfa5419183e8cb5c05b56f2f4cef421dd07f47f4e7a448f059ad25fa495a89  paper/main.tex
+efb00d9e667545c03d3ecff4e2a38ec266b52394aaad783f5b3be5b55926b4d1  results/paper_stats.json
+5e552784b2435f00f8f872b5891076ff03db5fee2afec251f853ac9048826826  demo/README.md
+4931428996bed19ca708f637fd99969d4eddb6cac97a79b06ab4c4748758b576  demo/VERIFY.txt
+# 2026-10-16T19:25Z post-study cost fill-in: CPU rate $0.06/h from Shubham (cost_rates.json); no metric changed, CPU $/100K = 10.91
+7cd9d46b509d6da9b050bc1fe336356e600bf8649edaa2a6ff86af9d743dfd69  baselines/cost_rates.json
+14ad3ec1b02481b1c512a34e51a116fb54643eb18deed9fc94b1890251bdd5b2  results/baselines_metrics.json
+e5e7252e5c2edc9033ada370ba97282cecc29c440060e92bb6ce95297ca70981  baselines/BASELINES_REPORT.md
+263b5e5c73e1c292ac6afaaca6294525b5630fb061973979644ef265a85fb305  paper/compute_paper_stats.py
+00a8b0ba3f4d6414e2e212d97bfa8e9473ccf93e842fd70802b599ec4dd0d676  paper/baselines_table.tex
+54daaa9c4a009d330e9bdf8143d162e0d610dcaeb153125ccaa793da2500475a  paper/baselines_macros.tex
+a493c82ff4ffead2a500d27fbc561bcedab73b9345c8c05ca0a619c4407108a0  paper/main.tex
+efb00d9e667545c03d3ecff4e2a38ec266b52394aaad783f5b3be5b55926b4d1  results/paper_stats.json
+# 2026-10-16T19:36Z paper v3 comparative reframe (title+abstract PENDING author approval); exploratory same-body pairs (post-results)
+d235abdd2f9cb37f5c4eaf528724f60757c40ba59e367e5c67d774f4f727801e  baselines/ablation_pairs.py
+278d73ea234be209f6370909fa1294d7fc854fe27135860ad654d1c271e87546  results/baselines_ablation.json
+dbbf8265fe5af89e12051a98fa3793d4f1169cbe3d9efa779230966efbd52924  paper/compute_paper_stats.py
+f14951c824e222b2d2f7b7dcc32c49ab1619e33c9012383c6e314c17767a4635  paper/baselines_macros.tex
+37de3b73709d9c92e54fae6c8402ba96eace1d0676f770e75db06cf7262967d5  paper/r4_macros.tex
+00a8b0ba3f4d6414e2e212d97bfa8e9473ccf93e842fd70802b599ec4dd0d676  paper/baselines_table.tex
+b4df1ace14c346b9f82eecd4d5969224dd43457d96384f16a52a7ea60a4235a1  paper/baselines_cost.tex
+f8671276e713633a5ab5968642fbfab4a82fafd204ff6da199231ac75f405629  paper/baselines_ablation.tex
+f7e0090701a1a8da89dc385dcc4863e9f7c1eb0236225cc06244c929cfbd0989  paper/main.tex
+a493c82ff4ffead2a500d27fbc561bcedab73b9345c8c05ca0a619c4407108a0  paper/main.v2.tex
+75a53d04f08f81cc281e45fc4575e05aa58360f6e484232072f9ecce6c2f4e87  results/paper_stats.json
+# 2026-10-17T22:08Z paper v3: title decided by Shubham ('On the Cost and Calibration of Small Grounding Judges'); abstract register flattened, substance unchanged
+dbe62e1823665d4389fd9e424885c8812d90fa8aa60c41b3292138d358b59b96  paper/main.tex
+50250357b828ff28c5ec6e22da051bb3a9ccfbfa180c08dafb6a0501cc7124a2  paper/main.pdf
+# 2026-10-17T00:54:45Z pre-arXiv pass: affiliation + AI disclosure (author-approved wording) applied; bibliography verified against arXiv/ACL Anthology/Crossref/venue pages (refs.bib header lists sources and corrections); MiniCheck card/repo + 3 LLM-as-judge/confidence refs added; REVIEW_EXTERNAL E-sweep: teacher-training-data limitation added; emergencystretch; final PDF for author read (not submitted)
+8760922c32a9305043907b6f0b29ff7ce268f67d959e00118408658d3b155e06  paper/main.tex  2026-10-17T00:54:45Z
+5da74a49b9210a45c1e963f4eb67c2f7ffd25961b7a1b2b75ea421e819de8891  paper/refs.bib  2026-10-17T00:54:45Z
+2a209bc2ce13bfca1ca6d6dc72085f6df6e45bd7c93c2346ff82b53d691d6fc0  paper/main.pdf  2026-10-17T00:54:45Z
+# erratum 2026-10-17T00:54:55Z: the comment above stamped '2026-10-17T22:08Z' (title decision) was mis-dated; it was written 2026-10-16 ~22:08Z (local date confusion). Hashes unaffected.
+# 2026-12-01T03:38:28Z release package: final paper (comments stripped, date and AI disclosure updated, GROUNDBENCH licence handled; no result number changed vs the 2026-11-27 arXiv-ready pass), results files added in that pass, and release tooling. Appended to the release copy; the archive copy is unchanged up to this line.
+22091d4deb8ef151859fe47ff1d00f18753886317a0d9848e0841e1bb0d7665b  paper/main.tex  2026-12-01T03:38:28Z
+1b00a8fec537509d1847d66661a92623bf81e51caa92a0015e94868f0a315ef2  paper/main.pdf  2026-12-01T03:38:28Z
+9ff9cd488793e5d36559f3a821c35d3797bf3dee5fe4eade0bd2ffe72d0d7cd7  paper/main.bbl  2026-12-01T03:38:28Z
+14ebab5670178dfbcf1a0e2abb683ed9c77340f82a095bb618e2f948691d3034  paper/refs.bib  2026-12-01T03:38:28Z
+f14951c824e222b2d2f7b7dcc32c49ab1619e33c9012383c6e314c17767a4635  paper/baselines_macros.tex  2026-12-01T03:38:28Z
+00a8b0ba3f4d6414e2e212d97bfa8e9473ccf93e842fd70802b599ec4dd0d676  paper/baselines_table.tex  2026-12-01T03:38:28Z
+f8671276e713633a5ab5968642fbfab4a82fafd204ff6da199231ac75f405629  paper/baselines_ablation.tex  2026-12-01T03:38:28Z
+b4df1ace14c346b9f82eecd4d5969224dd43457d96384f16a52a7ea60a4235a1  paper/baselines_cost.tex  2026-12-01T03:38:28Z
+37de3b73709d9c92e54fae6c8402ba96eace1d0676f770e75db06cf7262967d5  paper/r4_macros.tex  2026-12-01T03:38:28Z
+82f54c1cd4664e49792d162696a76179c51480b3d42a0767a5fd98e03f3f649b  paper/aux_macros.tex  2026-12-01T03:38:28Z
+e90b55af5ce913caf061a1b0e05dc34687bb0fb42d02be58510e943ff1591df9  paper/appendix_perseed.tex  2026-12-01T03:38:28Z
+53f9c13813383e360ce07c3ced1e746ad16b8037c9085e3df67b0c35bd175d8a  paper/tools/compute_aux_macros.py  2026-12-01T03:38:28Z
+5f8347daffce328999b3a6571d68ee15d3b21b4559bb2bd396680f41215f02e0  paper/tools/export_aux_results.py  2026-12-01T03:38:28Z
+fb92ac9db6e0b68a4b48a0c98fe09742c7b4257f7f6c772d8cb552f88f206b5c  paper/tools/count_teacher_params.py  2026-12-01T03:38:28Z
+5180d4b592c1477ca7489b41415001169376bdd356bf80c3b45c52c62e691a99  paper/tools/strip_tex_comments.py  2026-12-01T03:38:28Z
+e81c7c6178890f40080826d2aacc00320cb34051eab396abab60f74e509a2889  paper/tools/build_release.py  2026-12-01T03:38:28Z
+6a0127e9a2906427b7e4e32a835a4755223ad871bf3b34a6c7d210e0abb09d48  paper/tools/set_release_url.py  2026-12-01T03:38:28Z
+6b9db97da24c98c89a971eb13a7ba9298b308f3ac07c1b9cb4ac5e6fb4dfe146  results/groundbench_summary.json  2026-12-01T03:38:28Z
+732456304fa388564cb84601b59e6613a4550f0ecebdf6fe8ca69abf9be3a44d  results/latency_native.json  2026-12-01T03:38:28Z
+e2860ced554b7c40800d2448f5e7cd699e9f63beade621a2739ea95be5ca5fa6  results/r4_data_meta.json  2026-12-01T03:38:28Z
+47d44bfbf20f6e2af7631dce6d5378b067185ce98508845d1403f3572dd456dd  results/replay_fidelity.json  2026-12-01T03:38:28Z
+c82a64595fa4fa27a8ba9be8a85e5f88891743f7b411c27f48c8f0bfd0dd1de4  results/replay_logs/bitnet.log  2026-12-01T03:38:28Z
+c246fd5537d04589caddbf02c18610882caaf4103a53ad993627f762c275b094  results/replay_logs/qwen.log  2026-12-01T03:38:28Z
+efc9bbc74be52385288569fe5ecd8670abf12e13ba1d7d8aacf3b4e3d13da5f7  results/round4_training.json  2026-12-01T03:38:28Z
+f19e27ea4362be173feaa0942186ea4d1995d49f596b8cc641e40d400318527f  results/teacher_param_count.json  2026-12-01T03:38:28Z
+77e83a5c0662a0d65a6dacc4cd1f866d2b9549e2477be1a7b5a8c118dfe4dab7  groundbench/restore_pudghost.py  2026-12-01T03:38:28Z
+84eeadbbd4425ea66cdbf33f89eb1d1ccd8d64893f79c01af241ad5927273afb  groundbench/ATTRIBUTION.md  2026-12-01T03:38:28Z
+# disclosed-mismatch: ROUND3_RESULT.md as archived does not match its last recorded hash (line 71); it was edited after that entry and the hashed version was not kept. Shipped as archived, current SHA-256 b6599231f6702a80b9c27de0a66c44a0b158e19803bb9fd2cb0d3b2140a0090f.
+# disclosed-mismatch: eval_round2.py as archived does not match its last recorded hash (line 44); it was edited after that entry and the hashed version was not kept. Shipped as archived, current SHA-256 cbb6ae752ff9308e7eb4199b0edcf6980fbabbc3a16e6602ad6a1e095fde4010.
+5091a14f36526cf00652436c4331a94e0ea2da5c40027c9f33d2da48ea61840b  arxiv-source.tar.gz  2026-12-01T03:38:28Z  (arXiv upload bundle, not in this repository)
+3733a381fe2ae831a4a0d8a8954cb41f91f36893a07eb655ba99e9cdb0ccb4e1  groundbench/groundbench.jsonl  2026-12-01T03:38:28Z  release copy with 6 cases' PuDGhost passages redacted; groundbench/restore_pudghost.py rebuilds the pre-registered file 3223f78c... (line 6)

@@ -1,0 +1,60 @@
+{
+ "seed": 2,
+ "best_val_kl": 0.23006047536771315,
+ "n_train": 14000,
+ "max_epochs": 1000,
+ "stop_rule": "plateau_plus",
+ "plateau_epoch": 2,
+ "stop_reason": "plateau_plus_1h",
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.251608148180099,
+   "val_kl": 0.28106602271130915,
+   "partial": false,
+   "steps": 1750,
+   "t": 1791556466.0
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.19753829417195992,
+   "val_kl": 0.2885320817420739,
+   "partial": false,
+   "steps": 1750,
+   "t": 1791557541.4
+  },
+  {
+   "epoch": 3,
+   "train_kd": 0.16985485008950185,
+   "val_kl": 0.25634793611148915,
+   "partial": false,
+   "steps": 1750,
+   "t": 1791558610.9
+  },
+  {
+   "epoch": 4,
+   "train_kd": 0.1509129615883978,
+   "val_kl": 0.23161251614631567,
+   "partial": false,
+   "steps": 1750,
+   "t": 1791559680.9
+  },
+  {
+   "epoch": 5,
+   "train_kd": 0.14692293663731756,
+   "val_kl": 0.23786009959715965,
+   "partial": false,
+   "steps": 1750,
+   "t": 1791560753.3
+  },
+  {
+   "epoch": 6,
+   "train_kd": 0.12331502385781364,
+   "val_kl": 0.23006047536771315,
+   "partial": true,
+   "steps": 635,
+   "t": 1791561155.9
+  }
+ ],
+ "base_fingerprint_unchanged": true
+}

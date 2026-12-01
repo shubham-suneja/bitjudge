@@ -1,0 +1,4 @@
+A/B {'ok': True, 'linear_class': 'Linear', 'weight_dtype_loaded': 'torch.float32'} {'residual_d*': True, 'hidden_d*+2': True, 'max_abs_residual_d*': 161341.78125, 'max_abs_hidden_d*+2': 198871.8125, 'seconds': 314.0}
+C {'fp16_all_finite': False, 'n_nonfinite_items': 50, 'min_cos_fp16_vs_fp32': nan, 'threshold': 0.995, 'fp16_permitted': False, 'seconds': 1500.9}
+D/E {'tokenizer_ids_identical': True, 'min_cos_online_quantized_master_vs_packed_ternary': 0.3588517904281616, 'mean_cos_online_quantized_master_vs_packed_ternary': 0.97110320687294} {'min_cos_unquantized_vs_ternary': 0.024523967877030373, 'mean_of_per_item_mean_cos': 0.43703243136405945}
+DTYPE SMOKE PASS

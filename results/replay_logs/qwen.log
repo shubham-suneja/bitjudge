@@ -1,0 +1,4 @@
+wrapped linear modules: 14
+qwen: lengths [906, 1111, 1726, 1020, 1180, 705, 954, 1074, 1396, 1151, 1122, 1038, 1081, 1172, 1229, 1061, 885, 981, 1038, 1104] | min token cosine single 0.99919 | padded batch 0.99919
+GATE1 PASS
+exit qwen 0

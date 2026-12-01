@@ -1,0 +1,36 @@
+{
+ "stats": {
+  "val": {
+   "cached": 493,
+   "of": 493,
+   "seconds": 42.8,
+   "stopped": null
+  },
+  "rt": {
+   "cached": 2700,
+   "of": 2700,
+   "seconds": 231.5,
+   "stopped": null
+  },
+  "gb": {
+   "cached": 412,
+   "of": 412,
+   "seconds": 33.5,
+   "stopped": null
+  },
+  "platt": {
+   "cached": 300,
+   "of": 300,
+   "seconds": 26.3,
+   "stopped": null
+  },
+  "train": {
+   "cached": 16000,
+   "of": 16000,
+   "seconds": 1484.5,
+   "stopped": null
+  }
+ },
+ "gb": 51.66,
+ "dstar": 15
+}

@@ -1,0 +1,52 @@
+{
+ "seed": 1,
+ "best_val_kl": 0.25739139108068515,
+ "n_train": 16000,
+ "max_epochs": 1000,
+ "stop_rule": "plateau_plus",
+ "plateau_epoch": 2,
+ "stop_reason": "plateau_plus_1h",
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.24406981351177182,
+   "val_kl": 0.3236208927022335,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791520271.7
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.1979805447998033,
+   "val_kl": 0.4095615121785317,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791521556.6
+  },
+  {
+   "epoch": 3,
+   "train_kd": 0.17659214092992398,
+   "val_kl": 0.25739139108068515,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791522846.9
+  },
+  {
+   "epoch": 4,
+   "train_kd": 0.16684227557952316,
+   "val_kl": 0.2610613342674929,
+   "partial": false,
+   "steps": 2000,
+   "t": 1791524124.0
+  },
+  {
+   "epoch": 5,
+   "train_kd": 0.1787167361506198,
+   "val_kl": 0.2731853897383901,
+   "partial": true,
+   "steps": 1615,
+   "t": 1791525173.2
+  }
+ ],
+ "base_fingerprint_unchanged": true
+}

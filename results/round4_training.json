@@ -1,0 +1,142 @@
+{
+ "source_runs": [
+  "r4_20261009T135934Z_real_s0-1",
+  "r4_20261009T140439Z_real_s2-3",
+  "r4_20261009T140650Z_real_s4-5",
+  "r4_20261009T141341Z_real_s6-7"
+ ],
+ "arms": {
+  "ternary": {
+   "0": {
+    "plateau_epoch": 4,
+    "best_epoch": 7,
+    "best_val_kl": 0.22021446746545437,
+    "evaluations": 7,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T135934Z_real_s0-1/out/bitnet/train_seed0.json"
+   },
+   "1": {
+    "plateau_epoch": 4,
+    "best_epoch": 3,
+    "best_val_kl": 0.21361722500190047,
+    "evaluations": 7,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T135934Z_real_s0-1/out/bitnet/train_seed1.json"
+   },
+   "2": {
+    "plateau_epoch": 4,
+    "best_epoch": 7,
+    "best_val_kl": 0.2169822405069277,
+    "evaluations": 7,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140439Z_real_s2-3/out/bitnet/train_seed2.json"
+   },
+   "3": {
+    "plateau_epoch": 5,
+    "best_epoch": 4,
+    "best_val_kl": 0.22174145906982268,
+    "evaluations": 8,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140439Z_real_s2-3/out/bitnet/train_seed3.json"
+   },
+   "4": {
+    "plateau_epoch": 4,
+    "best_epoch": 3,
+    "best_val_kl": 0.21941746584551586,
+    "evaluations": 8,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140650Z_real_s4-5/out/bitnet/train_seed4.json"
+   },
+   "5": {
+    "plateau_epoch": 3,
+    "best_epoch": 5,
+    "best_val_kl": 0.2279849453955798,
+    "evaluations": 6,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140650Z_real_s4-5/out/bitnet/train_seed5.json"
+   },
+   "6": {
+    "plateau_epoch": 5,
+    "best_epoch": 9,
+    "best_val_kl": 0.21235669037500968,
+    "evaluations": 9,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T141341Z_real_s6-7/out/bitnet/train_seed6.json"
+   },
+   "7": {
+    "plateau_epoch": 4,
+    "best_epoch": 5,
+    "best_val_kl": 0.211304393572389,
+    "evaluations": 7,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T141341Z_real_s6-7/out/bitnet/train_seed7.json"
+   }
+  },
+  "control": {
+   "0": {
+    "plateau_epoch": 4,
+    "best_epoch": 3,
+    "best_val_kl": 0.2350978144174385,
+    "evaluations": 8,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T135934Z_real_s0-1/out/qwen/train_seed0.json"
+   },
+   "1": {
+    "plateau_epoch": 3,
+    "best_epoch": 6,
+    "best_val_kl": 0.246997519810429,
+    "evaluations": 7,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T135934Z_real_s0-1/out/qwen/train_seed1.json"
+   },
+   "2": {
+    "plateau_epoch": 2,
+    "best_epoch": 6,
+    "best_val_kl": 0.23006047536771315,
+    "evaluations": 6,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140439Z_real_s2-3/out/qwen/train_seed2.json"
+   },
+   "3": {
+    "plateau_epoch": 5,
+    "best_epoch": 8,
+    "best_val_kl": 0.23482293323150877,
+    "evaluations": 10,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140439Z_real_s2-3/out/qwen/train_seed3.json"
+   },
+   "4": {
+    "plateau_epoch": 5,
+    "best_epoch": 4,
+    "best_val_kl": 0.2315615493328165,
+    "evaluations": 9,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140650Z_real_s4-5/out/qwen/train_seed4.json"
+   },
+   "5": {
+    "plateau_epoch": 5,
+    "best_epoch": 4,
+    "best_val_kl": 0.23756992509853073,
+    "evaluations": 9,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T140650Z_real_s4-5/out/qwen/train_seed5.json"
+   },
+   "6": {
+    "plateau_epoch": 5,
+    "best_epoch": 4,
+    "best_val_kl": 0.23165365448693837,
+    "evaluations": 10,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T141341Z_real_s6-7/out/qwen/train_seed6.json"
+   },
+   "7": {
+    "plateau_epoch": 4,
+    "best_epoch": 7,
+    "best_val_kl": 0.2329262429744413,
+    "evaluations": 8,
+    "stop_reason": "plateau_plus_1h",
+    "file": "vast/runs/r4_20261009T141341Z_real_s6-7/out/qwen/train_seed7.json"
+   }
+  }
+ }
+}

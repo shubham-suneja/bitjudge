@@ -1,0 +1,81 @@
+{"source_id": "arxiv:1610.09603", "domain": "hardware-real", "ref": "arxiv:1610.09603", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2211.05838", "domain": "hardware-real", "ref": "arxiv:2211.05838", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2312.02880", "domain": "hardware-real", "ref": "arxiv:2312.02880", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2402.18736", "domain": "hardware-real", "ref": "arxiv:2402.18736", "origin": "real", "split": "distill_dev"}
+{"source_id": "arxiv:2405.06081", "domain": "hardware-real", "ref": "arxiv:2405.06081", "origin": "real", "split": "distill_dev"}
+{"source_id": "arxiv:2406.02528", "domain": "hardware-real", "ref": "arxiv:2406.02528", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2409.10136", "domain": "hardware-real", "ref": "arxiv:2409.10136", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2412.19275", "domain": "hardware-real", "ref": "arxiv:2412.19275", "origin": "real", "split": "distill_dev"}
+{"source_id": "arxiv:2504.12285", "domain": "hardware-real", "ref": "arxiv:2504.12285", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2512.09304", "domain": "hardware-real", "ref": "arxiv:2512.09304", "origin": "real", "split": "heldout_test"}
+{"source_id": "arxiv:2606.19119", "domain": "hardware-real", "ref": "arxiv:2606.19119", "origin": "real", "split": "distill_dev"}
+{"source_id": "arxiv:2609.37885", "domain": "pop-epi", "ref": "Boids of a Feather Flock Together - Evolving Prey Behaviours Under Different Predator Attack Strategies", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2609.39239", "domain": "pop-epi", "ref": "Evolutionary foraging in grids: Intermittent search dynamics emerge in finite, depletable landscapes", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2609.39419", "domain": "pop-epi", "ref": "Fluctuating growth rate and spatial diffusion shape plankton diversity", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2609.39809", "domain": "pop-epi", "ref": "A Stage-Structured Deterministic Model of Fall Armyworm Infestation on Maize Farming", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2609.39946", "domain": "pop-epi", "ref": "Computing Extinction Barriers in a Quorum-Sensing Reaction Network", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2609.39993", "domain": "pop-epi", "ref": "Energy, space and competition: A model of territorial organization in camelids", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2609.40133", "domain": "climate", "ref": "reGRAF: a global MPAS reforecast data set with convection-allowing refinements over the US and Europe", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2609.40140", "domain": "climate", "ref": "Less is more: error-distance scaling relation for data-efficient kilometer-scale downscaling of extreme heat", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00060", "domain": "stats", "ref": "Integrating a Novel Kumaraswamy-Teissier Distribution with VARMA: A Hybrid Framework for Rainfall Modeling and Forecasting in the Northwest Himalayas", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00106", "domain": "hardware", "ref": "SyntheticHLS: Building Diverse Synthetic High-Level Synthesis Datasets using LLMs", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00184", "domain": "neuro", "ref": "Field closure, ice neurons, and when a dendrite is a motif", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00207", "domain": "hardware", "ref": "ShatterQuant: Breaking Uniform Precision with Block-Wise Mixed-Precision on a Systolic Transformer Hardware Accelerator", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00213", "domain": "stats", "ref": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00311", "domain": "hardware", "ref": "EdgeDAE: Acceleration of Diffusion Action Experts for Real-Time Physical AI with Tiny VLAs on Edge FPGA-GPU Systems", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00589", "domain": "stats", "ref": "Foundation or Formula? A Simulation-Based Comparison of Google's TimesFM-3 and Classical Time-Series Models", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00597", "domain": "neuro", "ref": "Stochastic dynamics and synchronization in motif-based neuronal networks", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00616", "domain": "neuro", "ref": "Stochastic Dynamics of Large-Scale Motif-Embedded Spiking Neuronal Networks", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00651", "domain": "ml-nlp", "ref": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00690", "domain": "neuro", "ref": "Synaptic placement reflects shared input in Drosophila descending neurons", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00746", "domain": "neuro", "ref": "MEG-Mamba: A Scalable State-Space Foundation Model for Magnetoencephalography", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00792", "domain": "climate", "ref": "Weather Jiu-Jitsu: Exploring the Feasibility of Control Paradigms in Weather Foundation Models", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00862", "domain": "pop-epi", "ref": "A multi-scale immuno-epidemiological behavioral model for influenza-like illness: connecting scales through symptom scores", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00866", "domain": "neuro", "ref": "One Inference, Four Failure Modes: Formal Models of Why Pain Location Fails", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00884", "domain": "stats", "ref": "Efficient Convex Optimization Methods for State-Space Heartbeat Dynamics Models with Gamma Generalized Linear Models", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.00975", "domain": "climate", "ref": "Recent increase in near-perpendicular tropical cyclone landfall fraction projected to emerge under high-emissions warming", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.00990", "domain": "neuro", "ref": "Selection rules for the harmonic spectroscopy of animal decisions", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01095", "domain": "climate", "ref": "Explaining El Ni\\~no Forecasts with the Average Gradient Outer Product", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01111", "domain": "pop-epi", "ref": "Compartmental epidemiological models with infection-driven immune escape", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01285", "domain": "signal", "ref": "CSI-Free Positioning of Movable Antennas for IoT Networks: A Compositional Kernelized Bandit", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01303", "domain": "neuro", "ref": "A High-Density EEG Dataset for Stimulus-Driven Auditory Attention", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01362", "domain": "stats", "ref": "On relations between the Cochran--Mantel--Haenszel test and Augmented Inverse Probability Weighting", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01474", "domain": "signal", "ref": "Cram\\'er-Rao Bound Optimization for Joint Beamforming and Mode Selection in RDARS-Assisted ISAC Systems", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01526", "domain": "signal", "ref": "System-Level Gains of Dual-Band RIS: From Wireless Communication to SWIPT", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01602", "domain": "signal", "ref": "Open-Source Live-Reconfigurable Multi-Mode Wearable Ultrasound", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01603", "domain": "hardware", "ref": "U-Sonic: An Open-Source 8-Channel Ultrasound Transmit IP in a 130 nm RISC-V SoC", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01623", "domain": "hardware", "ref": "Open-Source Multi-Wire SPI Readout for Wearable Ultrasound Probes", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01631", "domain": "signal", "ref": "Joint Geometric and QoS-Aware Routing in Optical LEO Satellite Networks via DRL", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01635", "domain": "signal", "ref": "Low Overhead IMU Assisted Predictive Beam Management for Multiband LEO Direct to Device Links", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01654", "domain": "stats", "ref": "Identifying Panel Conditioning with Refreshment Samples: Sharp Bounds and Design Assumptions", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01786", "domain": "ml-nlp", "ref": "Inferring Multi-Timescale Neural Dynamics with Switching Linear Dynamical Systems", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01826", "domain": "signal", "ref": "Token Communication-Assisted Collaborative Embodied Artificial Intelligence: Concepts, Framework, and Opportunities", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01835", "domain": "climate", "ref": "Varda-single-1.0: deterministic data-driven weather forecasting at 1 km resolution over Switzerland's complex topography", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01867", "domain": "hardware", "ref": "ZTA-Q: an Open-source RISC-V Platform for Accurate Quantized CNN Inference", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01894", "domain": "ml-nlp", "ref": "A foundation for systematic analysis of transformers and RNNs for tractography", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01904", "domain": "signal", "ref": "On the Impact of Coordinate Descent for Multi-Angle QAOA in the Independent Set Graph Problem", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.01975", "domain": "hardware", "ref": "CONFERM: Recurrence-Aware Temporal Mapping for Multi-Cycle Multi-Context CGRAs", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.01997", "domain": "stats", "ref": "The efficacy-competitiveness frontier in the Swiss system", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02022", "domain": "ml-nlp", "ref": "Old Ideas, Novel Problems: The Instability of LLM-Based Novelty Evaluation", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.02040", "domain": "ml-nlp", "ref": "Typological Alignment of Stack-Based Language Models on Mildly Context-Sensitive Artificial Languages", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02069", "domain": "climate", "ref": "AI Emulation of Stochastic Sudden Stratospheric Warming with Interpretable Latent Structure", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02076", "domain": "ml-nlp", "ref": "LLM2Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02092", "domain": "ml-nlp", "ref": "Scalable, Transferable Meta-network for Data Selection Requires a Different Loss (and Why the Obvious Choice is Problematic)", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02122", "domain": "ml-nlp", "ref": "Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02142", "domain": "ml-nlp", "ref": "Keyword Harnesses Fail Open: A Cheap Diagnostic Ladder for Tool-Use Claims in Small Language Models", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.02150", "domain": "ml-nlp", "ref": "From Knowledge Access to Source Learning: Developing Source-Specific Competence", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.02163", "domain": "ml-nlp", "ref": "AutoCompact: Learning When to Compact Context in Long-Horizon Coding Agents", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "arxiv:2610.02193", "domain": "ml-nlp", "ref": "Hierarchical Continuous Diffusion Language Models", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "arxiv:2610.02206", "domain": "ml-nlp", "ref": "KaliBench: A Fine-Grained Benchmark for Cybersecurity Tool Use on Kali Linux with Runtime-Free Verifiable Rewards", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "local:flyevo2_phase2_result:1", "domain": "own-results", "ref": "flyevo2/PHASE2_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:flyevo2_phase3_result:1", "domain": "own-results", "ref": "flyevo2/PHASE3_RESULT.md", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "local:flyevo_phase2_result:1", "domain": "own-results", "ref": "flyevo/PHASE2_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:flyevo_phase4_result:1", "domain": "own-results", "ref": "flyevo/PHASE4_RESULT.md", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "local:flyspeak_phase2_result:1", "domain": "own-results", "ref": "flyspeak/PHASE2_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:flyspeak_phase3_result:1", "domain": "own-results", "ref": "flyspeak/PHASE3_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:flyspeak_phase3b_result:1", "domain": "own-results", "ref": "flyspeak/PHASE3B_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:flyspeak_phase3b_result:2", "domain": "own-results", "ref": "flyspeak/PHASE3B_RESULT.md", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "local:kaggle_result:1", "domain": "own-results", "ref": "kaggle-harness/KAGGLE_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:kaggle_result:2", "domain": "own-results", "ref": "kaggle-harness/KAGGLE_RESULT.md", "origin": "synthetic", "split": "heldout_test"}
+{"source_id": "local:sim_results:1", "domain": "own-results", "ref": "bitdram/SIM_RESULTS.md", "origin": "synthetic", "split": "distill_dev"}
+{"source_id": "local:sim_results:2", "domain": "own-results", "ref": "bitdram/SIM_RESULTS.md", "origin": "synthetic", "split": "heldout_test"}

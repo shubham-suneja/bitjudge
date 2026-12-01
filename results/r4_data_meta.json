@@ -1,0 +1,20 @@
+{
+ "n_gate_sources": 500,
+ "gate_alloc_by_task": {
+  "Data2txt": 176,
+  "QA": 167,
+  "Summary": 157
+ },
+ "n_gate": 2974,
+ "n_gate_hallucinated": 1375,
+ "gate_items_by_task": {
+  "Summary": 942,
+  "QA": 976,
+  "Data2txt": 1056
+ },
+ "n_pool_r3": 18252,
+ "n_pool_r4": 14590,
+ "n_removed_from_pool": 3662,
+ "K": 14000,
+ "seed": 20261009
+}

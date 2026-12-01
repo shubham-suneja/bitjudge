@@ -1,0 +1,18 @@
+{
+ "selected_T": 1,
+ "depth": 21,
+ "stageC": {
+  "2": {
+   "val_kl": 0.3138651057140822,
+   "best_epoch": 1,
+   "steps": 3750,
+   "n_train": 9998
+  },
+  "1": {
+   "val_kl": 0.2554247197950104,
+   "best_epoch": 4,
+   "steps": 7500,
+   "n_train": 9998
+  }
+ }
+}

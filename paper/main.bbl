@@ -1,0 +1,256 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allahyar and Nguyen(2026)]{fastino2026glide}
+Sahibzada Allahyar and Thao Nguyen.
+\newblock The {GLiDE} family: Decision models from 0.4{B} to 27{B}.
+\newblock Fastino blog,
+  \url{https://fastino.ai/blog/glide-decision-model-family}, 2026.
+\newblock Published 2026-11-05, updated 2026-11-06; accessed 2026-11-17.
+
+\bibitem[Ayadi et~al.(2026)Ayadi, Dar{\'o}czi, G{\"u}nnemann, and
+  Charpentier]{ayadi2026reliability}
+Sirine Ayadi, S{\'a}ndor Dar{\'o}czi, Stephan G{\"u}nnemann, and Bertrand
+  Charpentier.
+\newblock Reliability scaling laws for quantized large language models.
+\newblock \emph{Transactions on Machine Learning Research}, 2026.
+\newblock arXiv:2607.10855.
+
+\bibitem[Bengio et~al.(2013)Bengio, L{\'e}onard, and Courville]{bengio2013ste}
+Yoshua Bengio, Nicholas L{\'e}onard, and Aaron Courville.
+\newblock Estimating or propagating gradients through stochastic neurons for
+  conditional computation.
+\newblock \emph{arXiv preprint arXiv:1308.3432}, 2013.
+
+\bibitem[{Bespoke Labs}(2024)]{minicheckcard}
+{Bespoke Labs}.
+\newblock bespokelabs/{Bespoke-MiniCheck-7B} (model card, revision 1ed7786).
+\newblock \url{https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B}, 2024.
+\newblock Accessed 2026-10-17.
+
+\bibitem[{Cloudflare}(2026)]{clefcard}
+{Cloudflare}.
+\newblock Cloudflare/clef (model card).
+\newblock \url{https://huggingface.co/Cloudflare/clef}; see also
+  \url{https://blog.cloudflare.com/clef-decision-models/}, 2026.
+\newblock Accessed 2026-10-03.
+
+\bibitem[Decision Index()]{decisionindex}
+Decision Index.
+\newblock {Decision Index} 0.2.1.
+\newblock \url{https://github.com/apolinario/decision-index}, commit 87d4650;
+  board: \url{https://huggingface.co/spaces/multimodalart/jev-decision-index},
+  2026.
+\newblock Accessed 2026-10-03.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+
+\bibitem[Gerganov and contributors(2026)]{llamacpp}
+Georgi Gerganov and contributors.
+\newblock llama.cpp.
+\newblock \url{https://github.com/ggml-org/llama.cpp}, commit edd6e2b, 2026.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research},
+  pages 1321--1330, 2017.
+
+\bibitem[Helwegen et~al.(2019)Helwegen, Widdicombe, Geiger, Liu, Cheng, and
+  Nusselder]{helwegen2019latent}
+Koen Helwegen, James Widdicombe, Lukas Geiger, Zechun Liu, Kwang-Ting Cheng,
+  and Roeland Nusselder.
+\newblock Latent weights do not exist: Rethinking binarized neural network
+  optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Kov{\'a}cs and Recski(2025)]{kovacs2025lettucedetect}
+{\'A}d{\'a}m Kov{\'a}cs and G{\'a}bor Recski.
+\newblock {LettuceDetect}: A hallucination detection framework for {RAG}
+  applications.
+\newblock \emph{arXiv preprint arXiv:2502.17125}, 2025.
+
+\bibitem[Li et~al.(2026)Li, Miao, Krishnan, and Padman]{li2026jevjudge}
+Yubo Li, Yidi Miao, Ramayya Krishnan, and Rema Padman.
+\newblock {JEV}-as-a-judge: Accept when confident, escalate when unsure.
+\newblock \emph{arXiv preprint arXiv:2609.26550}, 2026.
+
+\bibitem[{Liquid AI}(2026)]{liquid2026d1}
+{Liquid AI}.
+\newblock Multimodal open d1 decision models for the edge.
+\newblock \url{https://huggingface.co/blog/LiquidAI/open-d1}, 2026.
+\newblock Published 2026-10-07; accessed 2026-11-17.
+
+\bibitem[Liu et~al.(2026)Liu, Xue, Wang, Mu, Ma, Feng, and
+  Li]{liu2026decisionjudges}
+Haozheng Liu, Zhaoqian Xue, Zhongyin Wang, Junting Mu, Zihui Ma, Shuya Feng,
+  and Lingyao Li.
+\newblock Decision models as judges for hallucination detection.
+\newblock \emph{arXiv preprint arXiv:2610.37229}, 2026.
+
+\bibitem[Ma et~al.(2024)Ma, Wang, Ma, Wang, Wang, Huang, Dong, Wang, Xue, and
+  Wei]{ma2024era}
+Shuming Ma, Hongyu Wang, Lingxiao Ma, Lei Wang, Wenhui Wang, Shaohan Huang,
+  Li~Dong, Ruiping Wang, Jilong Xue, and Furu Wei.
+\newblock The era of 1-bit {LLMs}: All large language models are in 1.58 bits.
+\newblock \emph{arXiv preprint arXiv:2402.17764}, 2024.
+
+\bibitem[Ma et~al.(2025)Ma, Wang, Huang, Zhang, Hu, Song, Xia, and
+  Wei]{ma2025bitnet2b4t}
+Shuming Ma, Hongyu Wang, Shaohan Huang, Xingxing Zhang, Ying Hu, Ting Song, Yan
+  Xia, and Furu Wei.
+\newblock {BitNet} b1.58 {2B4T} technical report.
+\newblock \emph{arXiv preprint arXiv:2504.12285}, 2025.
+
+\bibitem[{Microsoft}(2025)]{bitnetbf16card}
+{Microsoft}.
+\newblock microsoft/bitnet-b1.58-2b-4t-bf16 (model card, revision 2766813).
+\newblock \url{https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-bf16}, 2025.
+\newblock Accessed 2026-10-10.
+
+\bibitem[{Microsoft}(2026)]{bitnetcpp}
+{Microsoft}.
+\newblock bitnet.cpp.
+\newblock \url{https://github.com/microsoft/BitNet}, commit 0b341e5, 2026.
+
+\bibitem[Naeini et~al.(2015)Naeini, Cooper, and Hauskrecht]{naeini2015ece}
+Mahdi~Pakdaman Naeini, Gregory~F. Cooper, and Milos Hauskrecht.
+\newblock Obtaining well calibrated probabilities using {B}ayesian binning.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~29, 2015.
+\newblock \doi{10.1609/aaai.v29i1.9602}.
+
+\bibitem[Niu et~al.(2024)Niu, Wu, Zhu, Xu, Shum, Zhong, Song, and
+  Zhang]{niu2024ragtruth}
+Cheng Niu, Yuanhao Wu, Juno Zhu, Siliang Xu, KaShun Shum, Randy Zhong, Juntong
+  Song, and Tong Zhang.
+\newblock {RAGTruth}: A hallucination corpus for developing trustworthy
+  retrieval-augmented language models.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 10862--10878,
+  2024.
+\newblock \doi{10.18653/v1/2024.acl-long.585}.
+
+\bibitem[Nosek et~al.(2018)Nosek, Ebersole, DeHaven, and
+  Mellor]{nosek2018prereg}
+Brian~A. Nosek, Charles~R. Ebersole, Alexander~C. DeHaven, and David~T. Mellor.
+\newblock The preregistration revolution.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 115\penalty0
+  (11):\penalty0 2600--2606, 2018.
+\newblock \doi{10.1073/pnas.1708274114}.
+
+\bibitem[Platt(1999)]{platt1999}
+John Platt.
+\newblock Probabilistic outputs for support vector machines and comparisons to
+  regularized likelihood methods.
+\newblock In \emph{Advances in Large Margin Classifiers}, pages 61--74. MIT
+  Press, 1999.
+
+\bibitem[Proskurina et~al.(2024)Proskurina, Brun, Metzler, and
+  Velcin]{proskurina2024quantconfidence}
+Irina Proskurina, Luc Brun, Guillaume Metzler, and Julien Velcin.
+\newblock When quantization affects confidence of large language models?
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  NAACL 2024}, pages 1918--1928, 2024.
+\newblock \doi{10.18653/v1/2024.findings-naacl.124}.
+
+\bibitem[Tang(2024)]{minicheckrepo}
+Liyan Tang.
+\newblock {MiniCheck} code and benchmark evaluation notebook.
+\newblock \url{https://github.com/Liyan06/MiniCheck}, commit b58b9fa, 2024.
+\newblock RAGTruth BAcc from \texttt{benchmark\_evaluation\_demo.ipynb}.
+
+\bibitem[Tang et~al.(2024)Tang, Laban, and Durrett]{tang2024minicheck}
+Liyan Tang, Philippe Laban, and Greg Durrett.
+\newblock {MiniCheck}: Efficient fact-checking of {LLMs} on grounding
+  documents.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 8818--8847, 2024.
+\newblock \doi{10.18653/v1/2024.emnlp-main.499}.
+
+\bibitem[Tian et~al.(2023)Tian, Mitchell, Zhou, Sharma, Rafailov, Yao, Finn,
+  and Manning]{tian2023just}
+Katherine Tian, Eric Mitchell, Allan Zhou, Archit Sharma, Rafael Rafailov,
+  Huaxiu Yao, Chelsea Finn, and Christopher~D. Manning.
+\newblock Just ask for calibration: Strategies for eliciting calibrated
+  confidence scores from language models fine-tuned with human feedback.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 5433--5442, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-main.330}.
+
+\bibitem[{TypeSafe AI}(2026)]{jev}
+{TypeSafe AI}.
+\newblock Introducing {System One Models} \& {Jev}.
+\newblock \url{https://typesafe.ai/blog/introducing-system-one-models-and-jev},
+  2026.
+\newblock Accessed 2026-10-17.
+
+\bibitem[Wang et~al.(2023)Wang, Ma, Dong, Huang, Wang, Ma, Yang, Wang, Wu, and
+  Wei]{wang2023bitnet}
+Hongyu Wang, Shuming Ma, Li~Dong, Shaohan Huang, Huaijie Wang, Lingxiao Ma, Fan
+  Yang, Ruiping Wang, Yi~Wu, and Furu Wei.
+\newblock {BitNet}: Scaling 1-bit transformers for large language models.
+\newblock \emph{arXiv preprint arXiv:2310.11453}, 2023.
+
+\bibitem[Wang et~al.(2025)Wang, Zhou, Song, Cao, Xia, Cao, Wei, Ma, Wang, and
+  Wei]{wang2025bitnetcpp}
+Jinheng Wang, Hansong Zhou, Ting Song, Shijie Cao, Yan Xia, Ting Cao, Jianyu
+  Wei, Shuming Ma, Hongyu Wang, and Furu Wei.
+\newblock Bitnet.cpp: Efficient edge inference for ternary {LLM}s.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 9305--9322,
+  2025.
+\newblock \doi{10.18653/v1/2025.acl-long.457}.
+
+\bibitem[Wang et~al.(2026)Wang, Li, Kang, Fan, and Yao]{wang2026catq}
+Shigeng Wang, Chao Li, Yangyuxuan Kang, Jiawei Fan, and Anbang Yao.
+\newblock {CAT-Q}: Cost-efficient and accurate ternary quantization for {LLMs}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2606.26650.
+
+\bibitem[Wu et~al.(2025)Wu, Huang, Wang, Song, Dong, Xia, and
+  Wei]{wu2025bitdistill}
+Xun Wu, Shaohan Huang, Wenhui Wang, Ting Song, Li~Dong, Yan Xia, and Furu Wei.
+\newblock {BitNet} distillation.
+\newblock \emph{arXiv preprint arXiv:2510.13998}, 2025.
+
+\bibitem[Xiong et~al.(2024)Xiong, Hu, Lu, Li, Fu, He, and
+  Hooi]{xiong2024uncertainty}
+Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, and Bryan
+  Hooi.
+\newblock Can {LLMs} express their uncertainty? an empirical evaluation of
+  confidence elicitation in {LLMs}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2306.13063.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{zheng2023judge}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems (Datasets
+  and Benchmarks Track)}, 2023.
+\newblock arXiv:2306.05685.
+
+\end{thebibliography}

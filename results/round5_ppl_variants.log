@@ -1,0 +1,11 @@
+packed load info {'missing_keys': 0, 'unexpected_keys': 0, 'mismatched_keys': 0, 'error_msgs': 0}
+packed ternary ppl 41.15 | d15 tok-cos-ready | gen: 'The capital of France is Paris.<|eot_id|>'
+master+online load info {'missing_keys': (0, []), 'unexpected_keys': (0, []), 'mismatched_keys': (0, []), 'error_msgs': (0, [])}
+master + online quant ppl 40.82 | d15 tok-cos-ready | gen: 'The capital of France is Paris.<|eot_id|>'
+master unquantized ppl 18031.41 | d15 tok-cos-ready | gen: ' and and and and and and and and and and and and and and and and and and and and'
+layer 1: online-vs-packed mean 0.9965 min 0.9869 (min excl tok0 0.9869) | unq-vs-packed mean 0.5299 median 0.5174
+layer 5: online-vs-packed mean 0.9925 min 0.9747 (min excl tok0 0.9747) | unq-vs-packed mean 0.4121 median 0.4273
+layer 10: online-vs-packed mean 0.9746 min 0.4840 (min excl tok0 0.4840) | unq-vs-packed mean 0.4095 median 0.4156
+layer 15: online-vs-packed mean 0.9699 min 0.3388 (min excl tok0 0.3388) | unq-vs-packed mean 0.4756 median 0.4806
+layer 17: online-vs-packed mean 0.9704 min 0.3358 (min excl tok0 0.3358) | unq-vs-packed mean 0.4909 median 0.4961
+layer 30: online-vs-packed mean 0.9720 min 0.5290 (min excl tok0 0.5290) | unq-vs-packed mean 0.2648 median 0.2881

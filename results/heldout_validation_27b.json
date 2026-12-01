@@ -1,0 +1,536 @@
+{
+ "n": 219,
+ "raw": {
+  "n": 219,
+  "accuracy": 0.7031963470319634,
+  "macro_f1": 0.7109,
+  "ece": 0.07573999789684181,
+  "brier": 0.42894494018407053,
+  "nll": 0.7445379937902757,
+  "mean_confidence": 0.7304542624723128,
+  "per_class": {
+   "grounded": {
+    "precision": 0.4495,
+    "recall": 1.0,
+    "f1": 0.6203,
+    "support": 49,
+    "predicted": 109
+   },
+   "weakened": {
+    "precision": 0.8261,
+    "recall": 0.2676,
+    "f1": 0.4043,
+    "support": 71,
+    "predicted": 23
+   },
+   "unsupported": {
+    "precision": 0.9828,
+    "recall": 0.95,
+    "f1": 0.9661,
+    "support": 60,
+    "predicted": 58
+   },
+   "contradicted": {
+    "precision": 1.0,
+    "recall": 0.7436,
+    "f1": 0.8529,
+    "support": 39,
+    "predicted": 29
+   }
+  }
+ },
+ "recalibrated": {
+  "n": 219,
+  "accuracy": 0.8493150684931506,
+  "macro_f1": 0.8513999999999999,
+  "ece": 0.046413365097165975,
+  "brier": 0.21821946642297932,
+  "nll": 0.3877028015497898,
+  "mean_confidence": 0.8957284335903167,
+  "per_class": {
+   "grounded": {
+    "precision": 0.7708,
+    "recall": 0.7551,
+    "f1": 0.7629,
+    "support": 49,
+    "predicted": 48
+   },
+   "weakened": {
+    "precision": 0.75,
+    "recall": 0.8451,
+    "f1": 0.7947,
+    "support": 71,
+    "predicted": 80
+   },
+   "unsupported": {
+    "precision": 0.9831,
+    "recall": 0.9667,
+    "f1": 0.9748,
+    "support": 60,
+    "predicted": 59
+   },
+   "contradicted": {
+    "precision": 0.9688,
+    "recall": 0.7949,
+    "f1": 0.8732,
+    "support": 39,
+    "predicted": 32
+   }
+  },
+  "ci95": {
+   "accuracy": [
+    0.7975,
+    0.9009
+   ],
+   "macro_f1": [
+    0.8027,
+    0.9003
+   ],
+   "ece": [
+    0.0325,
+    0.1007
+   ],
+   "brier": [
+    0.1569,
+    0.2787
+   ]
+  },
+  "confusion": {
+   "grounded": {
+    "grounded": 37,
+    "weakened": 11,
+    "unsupported": 0,
+    "contradicted": 1
+   },
+   "weakened": {
+    "grounded": 11,
+    "weakened": 60,
+    "unsupported": 0,
+    "contradicted": 0
+   },
+   "unsupported": {
+    "grounded": 0,
+    "weakened": 2,
+    "unsupported": 58,
+    "contradicted": 0
+   },
+   "contradicted": {
+    "grounded": 0,
+    "weakened": 7,
+    "unsupported": 1,
+    "contradicted": 31
+   }
+  },
+  "reliability": [
+   {
+    "bin": "0.467-0.533",
+    "n": 5,
+    "mean_conf": 0.4806,
+    "accuracy": 0.4
+   },
+   {
+    "bin": "0.533-0.600",
+    "n": 6,
+    "mean_conf": 0.5606,
+    "accuracy": 0.5
+   },
+   {
+    "bin": "0.600-0.667",
+    "n": 9,
+    "mean_conf": 0.6358,
+    "accuracy": 0.5556
+   },
+   {
+    "bin": "0.667-0.733",
+    "n": 10,
+    "mean_conf": 0.6971,
+    "accuracy": 0.6
+   },
+   {
+    "bin": "0.733-0.800",
+    "n": 14,
+    "mean_conf": 0.7598,
+    "accuracy": 0.7143
+   },
+   {
+    "bin": "0.800-0.867",
+    "n": 26,
+    "mean_conf": 0.8359,
+    "accuracy": 0.6154
+   },
+   {
+    "bin": "0.867-0.933",
+    "n": 18,
+    "mean_conf": 0.8968,
+    "accuracy": 0.8333
+   },
+   {
+    "bin": "0.933-1.000",
+    "n": 131,
+    "mean_conf": 0.9862,
+    "accuracy": 0.9847
+   }
+  ]
+ },
+ "by_transform_recal": {
+  "contradicted/direction_reversal": {
+   "n": 15,
+   "accuracy": 1.0,
+   "mean_conf": 0.9736,
+   "mean_p_true": 0.9736,
+   "predicted": {
+    "contradicted": 15
+   }
+  },
+  "contradicted/entity_swap": {
+   "n": 7,
+   "accuracy": 0.8571,
+   "mean_conf": 0.9781,
+   "mean_p_true": 0.8673,
+   "predicted": {
+    "contradicted": 6,
+    "weakened": 1
+   }
+  },
+  "contradicted/negation": {
+   "n": 5,
+   "accuracy": 1.0,
+   "mean_conf": 0.9776,
+   "mean_p_true": 0.9776,
+   "predicted": {
+    "contradicted": 5
+   }
+  },
+  "contradicted/numeric_conflict": {
+   "n": 12,
+   "accuracy": 0.4167,
+   "mean_conf": 0.8783,
+   "mean_p_true": 0.4888,
+   "predicted": {
+    "weakened": 6,
+    "unsupported": 1,
+    "contradicted": 5
+   }
+  },
+  "grounded/numeric_rounding": {
+   "n": 10,
+   "accuracy": 0.5,
+   "mean_conf": 0.7729,
+   "mean_p_true": 0.4126,
+   "predicted": {
+    "contradicted": 1,
+    "grounded": 5,
+    "weakened": 4
+   }
+  },
+  "grounded/paraphrase": {
+   "n": 23,
+   "accuracy": 0.8261,
+   "mean_conf": 0.7955,
+   "mean_p_true": 0.7204,
+   "predicted": {
+    "weakened": 4,
+    "grounded": 19
+   }
+  },
+  "grounded/synthesis": {
+   "n": 8,
+   "accuracy": 0.75,
+   "mean_conf": 0.6979,
+   "mean_p_true": 0.6206,
+   "predicted": {
+    "grounded": 6,
+    "weakened": 2
+   }
+  },
+  "grounded/verbatim_lift": {
+   "n": 8,
+   "accuracy": 0.875,
+   "mean_conf": 0.8946,
+   "mean_p_true": 0.8737,
+   "predicted": {
+    "grounded": 7,
+    "weakened": 1
+   }
+  },
+  "unsupported/absent_detail": {
+   "n": 42,
+   "accuracy": 0.9524,
+   "mean_conf": 0.9482,
+   "mean_p_true": 0.9361,
+   "predicted": {
+    "unsupported": 40,
+    "weakened": 2
+   }
+  },
+  "unsupported/cross_source": {
+   "n": 18,
+   "accuracy": 1.0,
+   "mean_conf": 0.9802,
+   "mean_p_true": 0.9802,
+   "predicted": {
+    "unsupported": 18
+   }
+  },
+  "weakened/aggregate_to_specific": {
+   "n": 5,
+   "accuracy": 1.0,
+   "mean_conf": 0.9641,
+   "mean_p_true": 0.9641,
+   "predicted": {
+    "weakened": 5
+   }
+  },
+  "weakened/best_case_as_typical": {
+   "n": 3,
+   "accuracy": 0.6667,
+   "mean_conf": 0.8367,
+   "mean_p_true": 0.7444,
+   "predicted": {
+    "weakened": 2,
+    "grounded": 1
+   }
+  },
+  "weakened/correlation_to_causation": {
+   "n": 5,
+   "accuracy": 1.0,
+   "mean_conf": 0.8599,
+   "mean_p_true": 0.8599,
+   "predicted": {
+    "weakened": 5
+   }
+  },
+  "weakened/drop_caveat": {
+   "n": 16,
+   "accuracy": 0.4375,
+   "mean_conf": 0.7907,
+   "mean_p_true": 0.4619,
+   "predicted": {
+    "weakened": 7,
+    "grounded": 9
+   }
+  },
+  "weakened/strengthen_quantifier": {
+   "n": 19,
+   "accuracy": 0.9474,
+   "mean_conf": 0.9282,
+   "mean_p_true": 0.8893,
+   "predicted": {
+    "weakened": 18,
+    "grounded": 1
+   }
+  },
+  "weakened/subset_to_population": {
+   "n": 23,
+   "accuracy": 1.0,
+   "mean_conf": 0.9188,
+   "mean_p_true": 0.9188,
+   "predicted": {
+    "weakened": 23
+   }
+  }
+ },
+ "real_23": {
+  "n": 23,
+  "raw_correct": 17,
+  "recal_correct": 15,
+  "cases": [
+   [
+    "real-06",
+    "contradicted",
+    "unsupported",
+    "unsupported",
+    0.82,
+    "On SK Hynix DDR4, PULSAR's MAJ5 operation averages a 73.93% success rate."
+   ],
+   [
+    "real-40",
+    "unsupported",
+    "unsupported",
+    "unsupported",
+    0.99,
+    "SoftMC, the earlier FPGA DRAM-testing infrastructure, supports only DDR3 and is deprecated"
+   ],
+   [
+    "real-35",
+    "unsupported",
+    "unsupported",
+    "unsupported",
+    0.85,
+    "MatMul-free language models are ternary-weight LLMs."
+   ],
+   [
+    "real-03",
+    "grounded",
+    "grounded",
+    "weakened",
+    0.69,
+    "Majority-operation success in off-the-shelf DDR4 falls as the number of majority inputs gr"
+   ],
+   [
+    "real-36",
+    "unsupported",
+    "unsupported",
+    "unsupported",
+    1.0,
+    "BitNet b1.58 2B4T uses ternary {-1, 0, +1} weights with 8-bit per-token absmax activations"
+   ],
+   [
+    "real-34",
+    "weakened",
+    "grounded",
+    "grounded",
+    0.99,
+    "RACAM is the first in-DRAM bit-serial architecture."
+   ],
+   [
+    "real-00",
+    "weakened",
+    "weakened",
+    "weakened",
+    0.89,
+    "PULSAR demonstrates that SK Hynix DDR4 chips perform MAJ3 with a 97.91% success rate."
+   ],
+   [
+    "real-09",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.48,
+    "PULSAR's experiments were run on DRAM Bender programmed onto a Xilinx Alveo U200 FPGA boar"
+   ],
+   [
+    "real-10",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.87,
+    "A carefully crafted DRAM command sequence can simultaneously activate up to 32 rows in off"
+   ],
+   [
+    "real-01",
+    "weakened",
+    "grounded",
+    "weakened",
+    0.99,
+    "In PULSAR's experiments, majority success degrades with input count, with SK Hynix chips f"
+   ],
+   [
+    "real-08",
+    "weakened",
+    "grounded",
+    "weakened",
+    0.99,
+    "Samsung DDR4 does not support multi-row activation at all, so in-DRAM majority is impossib"
+   ],
+   [
+    "real-44",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.98,
+    "RowClone performs bulk copy and initialization operations entirely inside main memory."
+   ],
+   [
+    "real-02",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.98,
+    "PULSAR's MAJ3 success rate of 97.91% is 24.18% higher than FracDRAM's on average."
+   ],
+   [
+    "real-39",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.99,
+    "DRAM Bender exposes C++ and Python programming interfaces for writing DRAM experiments."
+   ],
+   [
+    "real-11",
+    "contradicted",
+    "weakened",
+    "weakened",
+    0.84,
+    "PULSAR was characterized on 120 off-the-shelf DDR4 chips from three major manufacturers."
+   ],
+   [
+    "real-38",
+    "unsupported",
+    "unsupported",
+    "unsupported",
+    0.95,
+    "DRAM Bender supports the Xilinx Alveo U200 as a DDR4 test platform."
+   ],
+   [
+    "real-37",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.99,
+    "BitNet b1.58 2B4T is a 2-billion-parameter model trained on 4 trillion tokens."
+   ],
+   [
+    "real-32",
+    "grounded",
+    "grounded",
+    "weakened",
+    0.49,
+    "RACAM adds dedicated locality buffers, bit-serial processing elements and popcount reducti"
+   ],
+   [
+    "real-41",
+    "unsupported",
+    "grounded",
+    "weakened",
+    0.65,
+    "Count2Multiply's high-radix counting was validated in experiments on real commodity DRAM c"
+   ],
+   [
+    "real-33",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.93,
+    "RACAM reports 9x to 102x speedups over GPUs for end-to-end LLM inference."
+   ],
+   [
+    "real-04",
+    "grounded",
+    "grounded",
+    "weakened",
+    0.47,
+    "In PULSAR, Micron (Mfr. M) chips reach a 99.95% empirical success rate for MAJ7."
+   ],
+   [
+    "real-05",
+    "grounded",
+    "grounded",
+    "weakened",
+    0.69,
+    "SK Hynix chips reach at most about 35% success on MAJ9 in PULSAR's experiments."
+   ],
+   [
+    "real-07",
+    "grounded",
+    "grounded",
+    "grounded",
+    0.98,
+    "None of the 64 Samsung DDR4 chips PULSAR tested showed successful multiple-row activation."
+   ]
+  ]
+ },
+ "prior_80pct_grounded": {
+  "flag_precision": 0.48500188893086527,
+  "flag_recall": 0.9225352112676057,
+  "false_flag_rate_on_grounded": 0.24489795918367346
+ },
+ "STOP": {
+  "a_accuracy_lt_0.786": false,
+  "b_weakened_recall_lt_0.60": false,
+  "c_ece_gt_0.12": false,
+  "d_real_recal_loses_ge3_vs_raw": false
+ },
+ "STOP_ANY": false
+}

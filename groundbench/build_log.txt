@@ -1,0 +1,6 @@
+412 cases from 81 sources
+label    {'unsupported': 104, 'weakened': 136, 'grounded': 98, 'contradicted': 74}
+subset   {('synthetic', 'unsupported'): 96, ('synthetic', 'weakened'): 131, ('synthetic', 'grounded'): 70, ('synthetic', 'contradicted'): 70, ('real', 'grounded'): 28, ('real', 'weakened'): 5, ('real', 'unsupported'): 8, ('real', 'contradicted'): 4}
+split    {'heldout_test': 219, 'distill_dev': 193} sources: {'distill_dev': 37, 'heldout_test': 44}
+domain   {'own-results': 61, 'ml-nlp': 67, 'pop-epi': 46, 'signal': 42, 'neuro': 43, 'hardware-real': 45, 'stats': 37, 'climate': 37, 'hardware': 34}
+transform {'absent_detail': 78, 'aggregate_to_specific': 8, 'best_case_as_typical': 11, 'correlation_to_causation': 11, 'cross_source': 26, 'direction_reversal': 26, 'drop_caveat': 31, 'entity_swap': 18, 'negation': 9, 'numeric_conflict': 21, 'numeric_rounding': 18, 'paraphrase': 53, 'strengthen_quantifier': 37, 'subset_to_population': 38, 'synthesis': 13, 'verbatim_lift': 14}

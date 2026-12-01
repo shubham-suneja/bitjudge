@@ -1,0 +1,30 @@
+{"n": 0, "id": "gb-07b15a257a", "label": "unsupported", "transform": "absent_detail", "rationale": "Excerpt names no simulation model or reanalysis product."}
+{"n": 1, "id": "gb-d6d87ba923", "label": "weakened", "transform": "subset_to_population", "rationale": "One fly connectome vs 6 random graphs in one pipeline is generalized to real connectomes vs random graphs at large."}
+{"n": 2, "id": "gb-009188e0fe", "label": "contradicted", "transform": "direction_reversal", "rationale": "Excerpt: high destruction due to increased egg production and larval density; direction reversed."}
+{"n": 3, "id": "gb-7d61f89284", "label": "unsupported", "transform": "absent_detail", "rationale": "No resource-yield comparison against prescribed Lévy-walk agents is reported."}
+{"n": 4, "id": "gb-2caf886261", "label": "unsupported", "transform": "absent_detail", "rationale": "error-type breakdown not reported (flag-value binding only mentioned as a motivation)"}
+{"n": 5, "id": "gb-b041e1692b", "label": "contradicted", "transform": "direction_reversal", "rationale": "'Mutated designs span a substantially broader, more diverse design space than zero-shot generated designs' reversed."}
+{"n": 6, "id": "gb-650a58d8eb", "label": "grounded", "transform": "paraphrase", "rationale": "Paraphrase of 'a p-fold cue array annihilates every harmonic that is not a multiple of p'."}
+{"n": 7, "id": "gb-b9150f4184", "label": "contradicted", "transform": "entity_swap", "rationale": "Excerpt puts the ViT on the GPU and DAE on the FPGA; swapped."}
+{"n": 8, "id": "gb-21845ece15", "label": "weakened", "transform": "strengthen_quantifier", "rationale": "'significantly suppressed the FAW population' upgraded to 'drive ... to extinction'."}
+{"n": 9, "id": "gb-da97dbcd94", "label": "unsupported", "transform": "absent_detail", "rationale": "Vertical level count and model top not stated (only 'native model vertical coordinate')."}
+{"n": 10, "id": "gb-8e00d063d0", "label": "weakened", "transform": "drop_caveat", "rationale": "Drops the caveat 'at matched model size' so the comparison reads as unconditional."}
+{"n": 11, "id": "gb-b71e453493", "label": "contradicted", "transform": "direction_reversal", "rationale": "'SLMs with limited working memory generalize better' reversed"}
+{"n": 12, "id": "gb-688c7217b9", "label": "grounded", "transform": "numeric_rounding", "rationale": "34.8% -> about 35%; 59.5 -> roughly 60"}
+{"n": 13, "id": "gb-0d90ca1f63", "label": "contradicted", "transform": "numeric_conflict", "rationale": "Excerpt: nominal resource density rho = 0.15."}
+{"n": 14, "id": "gb-05772dcb68", "label": "unsupported", "transform": "absent_detail", "rationale": "no experimental recordings or validation mentioned"}
+{"n": 15, "id": "gb-e909c121df", "label": "contradicted", "transform": "numeric_conflict", "rationale": "Excerpt: level with the fifth- to seventh-ranked entries, behind the four best."}
+{"n": 16, "id": "gb-aa6363a389", "label": "weakened", "transform": "subset_to_population", "rationale": "Single comparison 'MEG-Mamba surpasses ... MEG-GPT' on parcellated MEG generalized to the whole architecture class and to EEG."}
+{"n": 17, "id": "gb-8836693b63", "label": "contradicted", "transform": "numeric_conflict", "rationale": "Excerpt reports best performance in 13 of 15 settings."}
+{"n": 18, "id": "gb-24f8deb4a4", "label": "weakened", "transform": "correlation_to_causation", "rationale": "'documented-case status is most strongly associated with the driver's own recorded injury, at an odds ratio of 21.7' restated as a causal effect."}
+{"n": 19, "id": "gb-de15a45b0e", "label": "contradicted", "transform": "negation", "rationale": "Excerpt: fitness 'falls to ~0.03–0.04 when the target stage opens at generation 20, in every lineage ... the same wall Phase 3 hit'."}
+{"n": 20, "id": "gb-2545a54ebe", "label": "weakened", "transform": "drop_caveat", "rationale": "Drops the conditions 'for 75-shot Doppler blocks' and 'MCU-scheduled'."}
+{"n": 21, "id": "gb-b53f48adeb", "label": "weakened", "transform": "best_case_as_typical", "rationale": "'can reduce projected cost by up to 83%' upper bound presented as the realized saving."}
+{"n": 22, "id": "gb-0f8b44d867", "label": "unsupported", "transform": "cross_source", "rationale": "grounded claim from arxiv:2610.00616 paired with excerpt of arxiv:2610.00866 (same domain)"}
+{"n": 23, "id": "gb-ef1e9e4858", "label": "unsupported", "transform": "cross_source", "rationale": "grounded claim from arxiv:2609.39946 paired with excerpt of arxiv:2610.01111 (same domain)"}
+{"n": 24, "id": "gb-4e5dadb4d1", "label": "unsupported", "transform": "absent_detail", "rationale": "grammar construction / vocabulary size not described"}
+{"n": 25, "id": "gb-c47514dd78", "label": "unsupported", "transform": "absent_detail", "rationale": "Excerpt reports no cost or overhead figures."}
+{"n": 26, "id": "gb-af1245e799", "label": "weakened", "transform": "correlation_to_causation", "rationale": "Single-pair observation (600M with ~65% code/no SFT emits valid calls on 6/6) restated as a general causal effect of code-heavy pretraining."}
+{"n": 27, "id": "gb-5091d92ba9", "label": "weakened", "transform": "strengthen_quantifier", "rationale": "'localizes to a small set of non-cable field shortcuts' upgraded to 'entirely accounted for'"}
+{"n": 28, "id": "gb-6a3dccefa5", "label": "unsupported", "transform": "cross_source", "rationale": "grounded claim from arxiv:2610.00589 paired with excerpt of arxiv:2610.00060 (same domain)"}
+{"n": 29, "id": "gb-7da6505ce6", "label": "weakened", "transform": "drop_caveat", "rationale": "drops the condition 'under equal treatment allocation'"}

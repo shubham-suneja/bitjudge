@@ -1,0 +1,1 @@
+{"step_s": 0.8684054613113403, "epoch_s_shared_gpu": 3473.6218452453613, "left_s": 11775.225605010986, "max_epochs": 3, "n_train": 16000, "rule": "cut_epochs"}

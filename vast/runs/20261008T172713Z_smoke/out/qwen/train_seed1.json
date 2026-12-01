@@ -1,0 +1,19 @@
+{
+ "seed": 1,
+ "best_val_kl": 0.26181810442358255,
+ "n_train": 24,
+ "max_epochs": 2,
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.2818741000567873,
+   "val_kl": 0.2642779729018609
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.25415050983428955,
+   "val_kl": 0.26181810442358255
+  }
+ ],
+ "base_fingerprint_unchanged": true
+}

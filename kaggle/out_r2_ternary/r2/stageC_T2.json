@@ -1,0 +1,44 @@
+{
+ "tag": "stageC_T2",
+ "depth": 15,
+ "T": 2,
+ "val_kl": 0.2846075757038279,
+ "best_epoch": 2,
+ "steps": 5000,
+ "n_train": 9998,
+ "n_val": 493,
+ "history": [
+  {
+   "epoch": 1,
+   "train_kd": 0.5136333615839481,
+   "val_kl": 0.30949884501964037,
+   "steps": 1250,
+   "sec": 823.1,
+   "partial": false
+  },
+  {
+   "epoch": 2,
+   "train_kd": 0.4194765046238899,
+   "val_kl": 0.2846075757038279,
+   "steps": 1250,
+   "sec": 788.1,
+   "partial": false
+  },
+  {
+   "epoch": 3,
+   "train_kd": 0.3489012026906014,
+   "val_kl": 0.3281797082985149,
+   "steps": 1250,
+   "sec": 792.0,
+   "partial": false
+  },
+  {
+   "epoch": 4,
+   "train_kd": 0.298735692974925,
+   "val_kl": 0.3072064108164267,
+   "steps": 1250,
+   "sec": 775.8,
+   "partial": false
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "qwen2.5-1.5b": {
+  "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+ },
+ "llama3.2-1b": {
+  "model.safetensors": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f"
+ },
+ "llama3.2-3b": {
+  "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+  "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+ },
+ "gemma2-2b": {
+  "model-00001-of-00002.safetensors": "532d792c9178805064170a3ec485b7dedbfccc6fd297b92c31a6091b6c7e41bf",
+  "model-00002-of-00002.safetensors": "6d6d9ce84db398fb6e0191f91542e5da0a73da2cb695e172a24edc2146dc8d20"
+ },
+ "phi3.5-mini": {
+  "model-00001-of-00002.safetensors": "c5214cdb995ed3dd716add8d9efbfe016b76bb2f1c4c1e6c1c6a95497d7a8837",
+  "model-00002-of-00002.safetensors": "41246eed2b75b66526339c5d32d6f7acdefe0bd24180f97c74303f4656877344"
+ },
+ "qwen2.5-7b": {
+  "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+  "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+  "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+  "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+ },
+ "llama3.1-8b": {
+  "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+  "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+  "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+  "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b"
+ },
+ "bitnet-2b4t": {
+  "model.safetensors": "8143ae115ed6babe5e5ada8fb8c5b769d8f417802b2db042ad98b4f7ed73975b"
+ },
+ "minicheck-7b": {
+  "model-00001-of-00004.safetensors": "fe5925c0fb86f23e08046b8f6a4c267f379d88b483ed9491df66ec7070ad4b35",
+  "model-00002-of-00004.safetensors": "a798caa3e7a716099534d7323280109562310f1076a3bcdb33eb3a4e4ea07f58",
+  "model-00003-of-00004.safetensors": "3af8e13b6c6478f9b0b07d8bac10c9b894de3ab82e2807d45c910780daca2b6d",
+  "model-00004-of-00004.safetensors": "cb458814b11f76602316c665b02bfa5f3f3911b70e2aa215fded245927577a2d"
+ }
+}

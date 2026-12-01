@@ -1,0 +1,11 @@
+{
+ "revision": "171287b2571042abec9e7b99752aee58216b0ed0",
+ "counts": {
+  "lm_head": 1271398400,
+  "embed": 1271398400,
+  "lm_layers+norm": 24353201664,
+  "visual": 460730096,
+  "joint_head": 128056324
+ },
+ "backbone_files_total": 27356728560
+}

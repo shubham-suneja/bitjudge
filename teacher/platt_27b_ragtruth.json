@@ -1,0 +1,9 @@
+{
+ "form": "p' = sigmoid(a*logit(p) + b)",
+ "a": 1.1687975433803877,
+ "b": -0.24090656469662908,
+ "fit_on": "RAGTruth train 'platt' slice, 300 responses (ragtruth/corpus/platt.jsonl)",
+ "nll_before": 0.37200086022586754,
+ "nll_after": 0.36435297691346197,
+ "positive_rate": 0.37333333333333335
+}

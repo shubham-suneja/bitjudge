@@ -1,0 +1,5 @@
+unquantized ppl 18031.41
+weights ternary, activations fp32 ppl 40.92
+weights ternary + int8 activations (should match packed ~41) ppl 40.78
+weights fp, int8 activations only ppl 18571.86
+relative |W - ternary(W)| / |W|: mean 0.724 min 0.623 max 0.932

@@ -1,0 +1,3 @@
+{"cpu_box_usd_per_hour": 0.06,
+ "source": "Shubham, 2026-10-16: this box costs ~$42/mo on Hetzner (~$0.058/h over 730 h); use $0.06/h. (He called it an AX42; /proc/cpuinfo shows a Ryzen 5 3600, the AX41 CPU. The rate is his figure either way.)",
+ "note": "GPU rows use the rented instance's actual $/h from instance.txt."}

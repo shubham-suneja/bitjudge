@@ -1,0 +1,47 @@
+diff --git a/conversion/bitnet.py b/conversion/bitnet.py
+index 82bcada..a23d0af 100644
+--- a/conversion/bitnet.py
++++ b/conversion/bitnet.py
+@@ -14,7 +14,11 @@ class BitnetModel(TextModel):
+     model_arch = gguf.MODEL_ARCH.BITNET
+ 
+     def set_vocab(self):
+-        self._set_vocab_sentencepiece()
++        # local patch: 2B4T ships a llama3 BPE tokenizer.json, no tokenizer.model
++        if (self.dir_model / "tokenizer.model").is_file():
++            self._set_vocab_sentencepiece()
++        else:
++            self._set_vocab_gpt2()
+ 
+     def set_gguf_parameters(self):
+         super().set_gguf_parameters()
+diff --git a/gguf-py/gguf/tensor_mapping.py b/gguf-py/gguf/tensor_mapping.py
+index cef04d0..a6cbe4a 100644
+--- a/gguf-py/gguf/tensor_mapping.py
++++ b/gguf-py/gguf/tensor_mapping.py
+@@ -1174,10 +1174,12 @@ class TensorNameMap:
+ 
+         MODEL_TENSOR.ATTN_SUB_NORM: (
+             "model.layers.{bid}.self_attn.inner_attn_ln",  # bitnet
++            "model.layers.{bid}.self_attn.attn_sub_norm",  # bitnet b1.58 2B4T (local patch)
+         ),
+ 
+         MODEL_TENSOR.FFN_SUB_NORM: (
+             "model.layers.{bid}.mlp.ffn_layernorm",  # bitnet
++            "model.layers.{bid}.mlp.ffn_sub_norm",  # bitnet b1.58 2B4T (local patch)
+         ),
+ 
+         MODEL_TENSOR.DEC_ATTN_NORM: (
+diff --git a/src/models/bitnet.cpp b/src/models/bitnet.cpp
+index c833027..ba77d0a 100644
+--- a/src/models/bitnet.cpp
++++ b/src/models/bitnet.cpp
+@@ -129,7 +129,7 @@ llama_model_bitnet::graph::graph(const llama_model & model, const llm_graph_para
+                 model.layers[il].ffn_gate, NULL, model.layers[il].ffn_gate_s,
+                 NULL,                      NULL, NULL,
+                 NULL,
+-                LLM_FFN_SILU, LLM_FFN_PAR, il);
++                LLM_FFN_RELU_SQR, LLM_FFN_PAR, il); // local patch: 2B4T uses relu^2 (upstream has SiLU)
+         cb(cur, "ffn_sub_out", il);
+ 
+         cur = build_norm(cur,

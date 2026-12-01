@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,caption,subcaption,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\newcommand{\flag}[1]{\textcolor{red}{[\textbf{AUTHOR:} #1]}}
+\newcommand{\releaseurl}{\url{https://github.com/shubham-suneja/bitjudge}}
+\newcommand{\ci}[2]{\,[#1,\,#2]}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+\graphicspath{{figures/}}
+\input{baselines_macros}
+\input{r4_macros}
+\input{aux_macros}
+
+\title{On the Cost and Calibration of Small Grounding Judges}
+\author{Shubham Suneja\\Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A practitioner who needs a grounding judge (a model that reads a source and a response and returns the probability that the response is unsupported) can prompt a small open LLM, run a published specialist, or distill a judge of their own.
+We compare these three options under one pre-registered protocol on \blN{} stratified RAGTruth test responses, with source-clustered bootstrap confidence intervals.
+All \blNPrompted{} prompted open-weight instruction models (1.2--8B parameters, 2-shot) are clearly worse than the distilled judge on F1, AUROC, ECE and Brier; the \blNSmall{} below 3B give the same answer on \blSmallOneWayMin--\blSmallOneWayMax\% of items, and \blNSmallChance{} of them rank no better than chance.
+The specialist, Bespoke-MiniCheck-7B, has the highest AUROC (\blMiniCheckA{} against our \blOursA), and after Platt recalibration on 300 labelled in-domain responses it is better than our judge on every metric.
+Our judge, a frozen BitNet b1.58 2B4T ternary body with LoRA on two layers and a Clef-style head, distilled by KL from Clef-27B, matches the specialist's F1 (\blOursF{} vs.\ \blMiniCheckF; the CI of the difference includes 0), is better calibrated without recalibration (ECE \blOursE{} vs.\ \blMiniCheckE), executes \rfParamsB B parameters, runs on a desktop CPU, and on a GPU at batch 1 costs \$\blOursUsd{} per 100K judgments against \$\blMiniCheckUsd.
+The gain comes from the distillation recipe rather than the body: prompted, the same BitNet body ranks at chance (AUROC \blAbBitnetPromA) against \blAbBitnetDistA{} distilled, and the recipe lifts a full-precision Qwen2.5-1.5B body similarly (\blAbQwenPromA{} to \blAbQwenDistA).
+These results suggest a simple rule: with labelled in-domain data and a GPU, use the specialist; without labels or a GPU, or when calibrated probabilities are needed without recalibration, distill; do not prompt a small model for this task.
+The distilled judge has limits: full-test F1 \rfTernF{} against its teacher's \rfTeacherF, weak performance on summaries (\rfTernFSummary), a BORDERLINE result on our own pre-registered competence gate, binary verdicts only, and a higher per-judgment cost on CPU than the specialist on a rented GPU.
+Finally, we explain why we compare against practical alternatives rather than a full-precision original: the published bf16 master weights of BitNet b1.58 2B4T are not a language model without the ternarizer (perplexity \rfPplUnq{} vs.\ \rfPplPacked), so whether calibration survives ternarization is ill-posed for this checkpoint.
+All studies were pre-registered under a SHA-256 hash chain with a disclosed amendment history.
+\end{abstract}
+
+\section{Introduction}
+Machine generation of claims is becoming cheap; checking them is not.
+A formalized claim can be checked by a proof assistant, but most generated text has no formal statement, so verification is the bottleneck, and for most of it verification will be done by \emph{judges}: models that read a claim and its source and return a probability that the claim is unsupported.
+The strongest such judges are large: ``System One'' decision models such as Jev \citep{jev} and its open-weights counterpart Clef \citep{clefcard} answer in a single forward pass, and Clef has 27B parameters.
+
+This paper asks a practical question: what are the options for a small grounding judge, and how do they compare?
+We consider three, which differ in what they require.
+\begin{enumerate}
+\item \textbf{Prompting a small open LLM}, which needs no training, no labels and no particular hardware.
+\item \textbf{A published specialist}, Bespoke-MiniCheck-7B \citep{minicheckcard}, a 7B fact-checker built for this task on the MiniCheck recipe \citep{tang2024minicheck}.
+\item \textbf{Distillation} from a strong teacher onto a small body. We distill Clef-27B onto a ternary (1.58-bit) body, BitNet b1.58 2B4T \citep{ma2025bitnet2b4t}, which runs on commodity CPUs.
+\end{enumerate}
+We compare the three under one protocol, written and hashed before any baseline ran: the same \blN{} RAGTruth test responses, the same four metrics, the same source-clustered bootstrap (\S\ref{sec:setup}). The study's large teacher is reported alongside as a ceiling.
+
+Our findings are as follows (Table~\ref{tab:baselines}, \S\ref{sec:compare}).
+\begin{itemize}
+\item \textbf{Prompted models.} Every one of \blNPrompted{} prompted models, 1.2B to 8B, is clearly worse than the distilled judge on F1, AUROC, ECE and Brier. The models below 3B give the same answer on \blSmallOneWayMin--\blSmallOneWayMax\% of items. The best prompted model, Llama-3.1-8B, reaches AUROC \blLlamaEightA.
+\item \textbf{Specialist.} MiniCheck-7B has the highest AUROC of any small option (\blMiniCheckA{} vs.\ our \blOursA, a clear difference), and after a 300-example Platt fit it beats our judge on every metric. Its raw probabilities are poorly calibrated (ECE \blMiniCheckE).
+\item \textbf{Distilled judge.} Our judge matches the specialist's F1, is the best-calibrated small option without recalibration (ECE \blOursE), and is smaller and cheaper on a GPU than the specialist (\rfParamsB B vs.\ \blMiniCheckParams B executed parameters; \$\blOursUsd{} vs.\ \$\blMiniCheckUsd{} per 100K judgments at batch 1). It runs on a CPU, where it costs \$\blOursCpuUsd{} per 100K.
+\item \textbf{Recipe and body} (\S\ref{sec:recipe}). Prompted, the body our judge is built on ranks at chance; distilled, it reaches AUROC \blAbBitnetDistA. The same recipe lifts a full-precision body by a similar margin, so the recipe, not the body, accounts for the result.
+\end{itemize}
+Section~\ref{sec:choose} summarizes these as a decision rule: with labelled in-domain data and a GPU, the specialist is preferable; without either, or when calibrated probabilities are needed without recalibration, a distilled judge is; prompting a small model is not advisable for this task.
+
+\paragraph{Choice of comparison.}
+We set out to ask a different question, whether calibration \emph{survives ternarization}, and found that for this checkpoint it is ill-posed: the published full-precision master weights of BitNet b1.58 2B4T are not a language model (\S\ref{sec:original}). That finding is why this paper compares the ternary judge with alternatives a practitioner could actually deploy, rather than with a full-precision original that does not exist.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item \textbf{A pre-registered comparison of three regimes} for small grounding judges, prompted LLMs, a specialist, and distillation, on one protocol, with every win of a baseline over ours reported (\S\ref{sec:compare}).
+\item \textbf{A distillation recipe and its boundaries} (\S\ref{sec:setup}, \S\ref{sec:full}): a ternary-bodied judge with 8-seed results on the full RAGTruth test set and a 2,974-response held-out gate, what transfers from the teacher (ranking, calibration) and what does not (F1 parity, summaries, typed verdicts), and evidence that the recipe, not the body, does the work.
+\item \textbf{A decision boundary} for practitioners (\S\ref{sec:choose}).
+\item \textbf{The missing control} (\S\ref{sec:original}): the bf16 master weights published for BitNet b1.58 2B4T are latent QAT parameters, not a full-precision model, and a decomposition of ``does calibration survive ternarization?'' into what can and cannot be asked.
+\item \textbf{The methodology} (\S\ref{sec:prereg}): pre-registered rounds under a hash chain, decision tables applied mechanically, compromised runs reported, every amendment disclosed with what data existed when it was made.
+\end{enumerate}
+\textbf{Scope.} Small distilled grounding judges are not new: MiniCheck showed that small fact-checkers can be competitive (\S\ref{sec:related}). Our scope is a like-for-like comparison of the options a practitioner has, and what a \emph{ternary} body does and does not support among them.
+
+\section{Related work}\label{sec:related}
+\paragraph{Grounding and hallucination judges.}
+RAGTruth \citep{niu2024ragtruth} provides response-level and span-level hallucination labels for retrieval-augmented generation. Its paper reports a fine-tuned Llama-2-13B at 78.7 response-level F1, and LettuceDetect \citep{kovacs2025lettucedetect} reports 79.22 (Table~\ref{tab:context}, Appendix~\ref{app:context}).
+MiniCheck \citep{tang2024minicheck} trains small fact-checkers evaluated on LLM-AggreFact. Its published numbers are \emph{claim-level balanced accuracy}, a different unit from ours, so we run Bespoke-MiniCheck-7B ourselves, with its own package and usage, at our response level (\S\ref{sec:setup}).
+Jev \citep{jev} and Clef \citep{clefcard} are ``System One'' decision models that return calibrated answers to a schema of typed questions about a state in one forward pass; Clef is API-compatible with Jev. The Decision Index 0.2.1 protocol \citep{decisionindex} scores them on RAGTruth, among other benchmarks; Clef's card self-reports RAGTruth F1 79.4.
+Other groups have evaluated decision models as judges: \citet{liu2026decisionjudges} compare five, including Jev and Clef, on five hallucination types and find their probabilities overconfident, though less so than a generative judge's, and \citet{li2026jevjudge} use Jev's confidence to decide when to escalate to a generative judge.
+Small open-weight decision models were released during and after this study, among them d1-3B and d1-omni-600M \citep{liquid2026d1} and the GLiDE family, 0.4B to 27B \citep{fastino2026glide}. None is in our pre-registered baseline set, and our comparison says nothing about them.
+
+\paragraph{Prompted LLMs as judges.}
+Using a general LLM as a judge by prompting is the zero-training default \citep{zheng2023judge}. Confidence can be read from token probabilities or asked for in words \citep{tian2023just,xiong2024uncertainty}; we evaluate both.
+
+\paragraph{Ternary LLMs and QAT.}
+BitNet \citep{wang2023bitnet} and BitNet b1.58 \citep{ma2024era} train transformers whose linear layers use absmean-ternarized weights and 8-bit absmax activations in the forward pass, with full-precision latent weights updated through a straight-through estimator \citep{bengio2013ste}.
+BitNet b1.58 2B4T \citep{ma2025bitnet2b4t} is a 2.4B-parameter model of this kind trained from scratch on 4T tokens. Its bf16 master weights are released ``for training or fine-tuning purposes'' \citep{bitnetbf16card}.
+\citet{helwegen2019latent} argued, for binarized networks, that latent weights act as inertia for the optimizer rather than as weights. Section~\ref{sec:original} measures what that means for a released LLM.
+Two other routes lead to a ternary model from a full-precision one. BitNet Distillation \citep{wu2025bitdistill} fine-tunes a full-precision LLM into 1.58-bit weights for a specific downstream task, distilling from the full-precision fine-tuned model, and CAT-Q \citep{wang2026catq} ternarizes pretrained LLMs of 1.7B to 235B parameters post-training.
+Either offers a route to a ternary judge that our comparison does not include, ternarizing a full-precision judge or distilling a task-specific ternary model from a full-precision one, and we do not know which route gives the better judge. Because both start from a full-precision model, the calibration question that \S\ref{sec:decomp} finds ill-posed for BitNet b1.58 2B4T is well-posed for them.
+
+\paragraph{Calibration under quantization.}
+Calibration \citep{guo2017calibration} is usually measured by binned expected calibration error \citep{naeini2015ece} and repaired by Platt or temperature scaling \citep{platt1999}.
+Work on quantization and LLM confidence studies \emph{post-training} quantization \citep{proskurina2024quantconfidence,ayadi2026reliability}, and \citet{ayadi2026reliability} extend their reliability analysis to QAT initialized from full-precision checkpoints; in both settings a full-precision original exists by construction.
+
+\paragraph{Pre-registration.}
+Pre-registration separates confirmatory from exploratory analysis \citep{nosek2018prereg}. We use a lightweight form of it: briefs, code, data and frozen intermediate results are hashed with timestamps into an append-only file.
+
+\section{Three ways to get a grounding judge}\label{sec:setup}
+\paragraph{Task.}
+A judge receives a state $\{$\texttt{prompt}, \texttt{response}$\}$, where the prompt carries the retrieval context, and one yes/no question: ``the response contains content that is not supported by the context in the prompt''.
+Its output is $P(\text{yes})$, a probability that the response is hallucinated; the verdict is $P\ge0.5$.
+
+\subsection{The comparison protocol}\label{sec:protocol}
+The protocol was written and hashed before any baseline ran (\texttt{baselines/PROTOCOL.md}; \S\ref{sec:prereg}).
+\begin{itemize}
+\item \textbf{Items.} \blN{} RAGTruth test responses, stratified by task and label (\blNHall{} hallucinated, \blNSrc{} source documents). Every system sees the same items.
+\item \textbf{Metrics.} F1 on the hallucinated class at threshold 0.5, AUROC, binary ECE (15 equal-width bins) and Brier score. Latency is the median per judgment at batch 1; cost per 100K judgments is latency times the hardware's hourly price.
+\item \textbf{Uncertainty.} 95\% percentile bootstrap over source documents (B $=2000$), so responses sharing a source move together; for 8-seed rows, seeds are resampled too. Differences against our judge are paired. A system is \emph{clearly} better or worse on a metric when the paired CI excludes 0.
+\item \textbf{Recalibration (secondary, pre-registered).} A two-parameter Platt fit on 300 labelled RAGTruth-train responses (disjoint from test), applied to every system that produces scores on them.
+\item \textbf{Honesty rule.} Every metric on which any baseline beats our judge's point estimate is listed mechanically in the study report (\texttt{baselines/BASELINES\_REPORT.md}), not selected.
+\end{itemize}
+
+\subsection{Regime 1: prompt a small open LLM}
+\blNPrompted{} open-weight instruction models from 1.2B to 8B parameters (Table~\ref{tab:baselines}), including BitNet b1.58 2B4T itself with no head.
+All use one fixed, task-agnostic 2-shot prompt with greedy decoding; no per-model prompt search was done, by design, because it would be selection on the test set.
+Confidence is read two ways: from the next-token probabilities, $P(\text{Yes})/(P(\text{Yes})+P(\text{No}))$, and as a verbalized 0--100 number in a second turn.
+Gated model weights came from public mirrors that we verified byte- and token-identical to the official repositories at pinned revisions.
+
+\subsection{Regime 2: use a published specialist}
+Bespoke-MiniCheck-7B \citep{minicheckcard,tang2024minicheck} (\blMiniCheckParams B parameters), run through its own package at a pinned commit \citep{minicheckrepo}, as its authors intend: each response sentence is checked against the context, and the response's support score is the minimum over sentences. Our $P(\text{hallucinated})$ is one minus that score. Its model card lists its training data as 35K examples, 21K from ANLI and 14K synthetic \citep{minicheckcard}; RAGTruth is not among them.
+
+\subsection{Regime 3: distill a judge onto a ternary body}\label{sec:build}
+\paragraph{Teacher.}
+Clef-27B \citep{clefcard}, run in 4-bit NF4 \citep{dettmers2023qlora} on 2$\times$T4 GPUs, scores F1 \rfTeacherRawF, AUROC \rfTeacherA{} and ECE \rfTeacherRawE{} on the full RAGTruth test set.
+This independently reproduces the card's self-reported 79.4, which does not appear on the Decision Index maintainers' board.
+The distillation target is the teacher after a frozen two-parameter Platt fit on the same disjoint 300-response slice: F1 \rfTeacherF, ECE \rfTeacherE.\footnote{Two facts a reader should have. (i) Students distill a \emph{Platt-recalibrated} teacher; the raw teacher's ECE is \rfTeacherRawE. (ii) Our NF4 fidelity check (argmax agreement \axNfAgreePct\%, mean $|\Delta p|=\axNfDp$ on \axNfN{} cases) was run on the smaller Clef-flash, not on the 27B.}
+The teacher was chosen \emph{post hoc}, on development data only, after a pre-registered probe failed its gate on our secondary benchmark (Table~\ref{tab:amend}).
+It is reported throughout as a \emph{ceiling}, not as an option: it is 27B parameters and needs GPUs.
+
+\paragraph{Training data.}
+Teacher soft targets were generated for RAGTruth-\emph{train} responses and sentences plus a programmatic pool of arXiv-derived claim/source pairs.
+The final pool has \axPoolN{} items; the first $K=\axPoolK$ of one seeded permutation are used.
+Early stopping uses a fixed validation set of 300 RAGTruth-val responses plus \axGbDevN{} secondary-benchmark development cases, scored by KL to the teacher.
+\textbf{The judge is therefore in-distribution for RAGTruth}, while the prompted models and MiniCheck-7B are not. That is the point of the comparison (distilling on your own task is what regime 3 offers), but it means the comparison is not a measure of general grounding ability.
+
+\paragraph{The student (the recipe).}
+\begin{itemize}
+\item \textbf{Body.} BitNet b1.58 2B4T, frozen, truncated at depth $d^*=15$ of 30. The residual stream entering layer $d^*{+}1$ is cached once, as per-token RMS-normalized fp8 values with an fp32 scale. Replaying the trainable layers from this cache reproduces the full forward with minimum token cosine \axReplayMinCos{} (pre-registered threshold 0.99; \path{results/replay_fidelity.json}).
+\item \textbf{Adaptation.} LoRA \citep{hu2022lora} with rank 16 and $\alpha=32$ on all seven projections of layers $d^*{+}1$ and $d^*{+}2$.
+\item \textbf{Head.} A fresh Clef-style joint-schema head (width 1024, 2 routing and 4 decoder layers) reading layer $d^*{+}2$.
+\item \textbf{Objective.} KL distillation to the teacher's probabilities at $T=1$; AdamW, learning rate $2\times10^{-4}$, batch 8, constant schedule.
+\item \textbf{Stopping.} Train until validation KL fails to improve once, then continue for one hour of wall-clock time; keep the best checkpoint by validation KL.
+\end{itemize}
+The trainable parameters are full precision: \axAdapterTern M adapter and \axHeadTern M head parameters.
+The judge is a ternary body plus about \axTrainTern M full-precision parameters, not a ternary model end to end.
+
+\paragraph{A full-precision body under the same recipe.}
+To separate the recipe from the body, we also train Qwen2.5-1.5B-Instruct with the identical recipe, data, target and stopping rule (Table~\ref{tab:arms}). It is one of the full-precision peers in the BitNet 2B4T report's own comparison table, near-matched on benchmark \emph{average}, but \textbf{a different and smaller model}: any difference between the two bodies speaks only to the practical choice between them (\S\ref{sec:peer}).
+Both bodies trained on the same four RTX 4090 hosts, one seed pair per host, so host speed cannot favour either.
+
+\begin{table}[t]\centering\small
+\caption{The two bodies distilled under the recipe. Near-matched on benchmark \emph{average} in the BitNet 2B4T report; that does not make them matched as truncated feature extractors.}\label{tab:arms}
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}\toprule
+ & ternary body (our judge) & full-precision body (peer) \\\midrule
+body & BitNet b1.58 2B4T (W1.58A8) & Qwen2.5-1.5B-Instruct (bf16 weights) \\
+parameters / pretraining tokens & 2.4B / 4T & 1.5B / 18T \\
+depth read, $d^*$ of $L$ & 15 of 30 & 21 of 28 \\
+hidden width & 2560 & 1536 \\
+activations during training & fp32 (fp16 overflows) & fp16 (agreement rule passed) \\
+trainable fp params (adapter + head) & \axAdapterTern M + \axHeadTern M & \axAdapterPeer M + \axHeadPeer M \\\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Our judge's predictions in the comparison.}
+Our judge and the teacher are scored from their stored evaluation predictions on the same \blN{} items; ``ours'' is the 8-seed mean of the round-4 students. Re-running the judge moves individual probabilities slightly but leaves the metrics essentially unchanged (\S\ref{sec:limits}).
+
+\section{The three regimes compared}\label{sec:compare}
+\begin{table}[t]\centering\small
+\caption{\textbf{The three regimes on the same \blN{} stratified RAGTruth test responses} (threshold 0.5; next-token confidence for prompted models; ECE (verbal) uses verbalized confidence). Our judge is the 8-seed mean. The teacher (Clef-27B + frozen Platt, 27.4B, italics) is a ceiling, not an option. Latency: median per judgment, batch 1, RTX 4090. 95\% CIs, paired differences and per-task results are in \texttt{baselines/BASELINES\_REPORT.md}.}\label{tab:baselines}
+\resizebox{\linewidth}{!}{\input{baselines_table}}
+\end{table}
+
+\subsection{Regime 1: prompted LLMs}\label{sec:prompted}
+\begin{itemize}
+\item \textbf{Overall.} All \blNPrompted{} are clearly worse on all four metrics: every paired CI excludes 0, with next-token confidence (\blNPromptedWorseAll{} of \blNPrompted) and with verbalized confidence (\blNPromptedWorseAllVerbal{} of \blNPrompted).
+\item \textbf{Models below 3B.} The \blNSmall{} prompted models under 3B parameters give the same verdict on \blSmallOneWayMin--\blSmallOneWayMax\% of items, so their balanced accuracy is \blSmallBaccMin--\blSmallBaccMax. Which way they lean differs: Qwen2.5-1.5B flags only \blQwenSmallPosPct\% of responses, while BitNet 2B4T flags \blBitnetPromptedPosPct\%.
+\item \textbf{Ranking.} For \blNSmallChance{} of these \blNSmall, the AUROC CI reaches or lies below 0.5. Gemma-2-2B is the exception: it ranks above chance (\blGemmaA) but still answers one way.
+\item \textbf{Scale.} The best prompted model, Llama-3.1-8B, reaches F1 \blLlamaEightF, AUROC \blLlamaEightA{} and ECE \blLlamaEightE; the judge's lead over it is $\Delta$F1 \blLlamaEightDF\ci{\blLlamaEightDFlo}{\blLlamaEightDFhi} and $\Delta$AUROC \blLlamaEightDA\ci{\blLlamaEightDAlo}{\blLlamaEightDAhi}.
+\item \textbf{Elicitation.} Verbalized confidence ranks worse than the next-token probability for \blNLogitRanksBetter{} of the \blNPrompted{} models and is better calibrated for only \blNVerbalCalBetter. Neither elicitation is calibrated for any prompted model.
+\end{itemize}
+These are lower bounds for prompting in general: one fixed prompt, no per-model search, no chain of thought. They do, however, reflect prompting a small model without labelled data.
+
+\subsection{Regime 2: a published specialist}\label{sec:specialist}
+\begin{itemize}
+\item \textbf{Ranking.} MiniCheck-7B reaches AUROC \blMiniCheckA{} against our \blOursA, a paired difference of \blMiniCheckDA\ci{\blMiniCheckDAlo}{\blMiniCheckDAhi}. The specialist is the better ranker, although it was not trained on RAGTruth and our judge was distilled on it.
+\item \textbf{F1.} The judge leads on the point estimate (\blOursF{} vs.\ \blMiniCheckF), but the CI includes 0 (\blMiniCheckDF\ci{\blMiniCheckDFlo}{\blMiniCheckDFhi}). We call this a tie.
+\item \textbf{Raw calibration.} The judge is clearly better: ECE \blOursE{} vs.\ \blMiniCheckE{} ($\Delta$ \blMiniCheckDE\ci{\blMiniCheckDElo}{\blMiniCheckDEhi}), Brier \blOursB{} vs.\ \blMiniCheckB. At the 0.5 threshold MiniCheck-7B flags \blMiniCheckPosPct\% of responses against a \blBasePct\% base rate.
+\item \textbf{After recalibration.} With the 300-example Platt fit, MiniCheck-7B reaches F1 \blMiniCheckFPlatt{} vs.\ our \blOursFPlatt, ECE \blMiniCheckEPlatt{} vs.\ \blOursEPlatt, and Brier \blMiniCheckBPlatt{} vs.\ \blOursBPlatt.\footnote{CIs for the Platt rows were not pre-registered and are not reported.} MiniCheck-7B is then better on every metric; our judge's calibration advantage holds only without recalibration.
+\end{itemize}
+
+\subsection{Regime 3: the distilled judge}\label{sec:ours}
+Against both alternatives, the distilled judge's position is:
+\begin{itemize}
+\item \textbf{Specialist-level F1} (tie, above), \textbf{below-specialist ranking} (AUROC \blOursA{} vs.\ \blMiniCheckA), and \textbf{every prompted model beaten} on every metric.
+\item \textbf{The best-calibrated small option without recalibration} (ECE \blOursE). Of the systems compared, only the 27B teacher with its own Platt fit is lower (\blTeacherE).
+\item \textbf{A smaller footprint than the specialist}: \rfParamsB B executed parameters, most of them ternary, against MiniCheck-7B's \blMiniCheckParams B in bf16 (\S\ref{sec:cost}).
+\item \textbf{The ceiling is not reached.} On the same items the teacher reaches AUROC \blTeacherA{} and F1 \blTeacherF; the judge recovers \rfAurocPctTeacher\% of the teacher's AUROC on the full test set (\S\ref{sec:full}).
+\end{itemize}
+
+\subsection{Prompted and distilled versions of the same body}\label{sec:recipe}
+\begin{table}[t]\centering\small
+\caption{\textbf{Same body, prompted vs.\ distilled}, on the same \blN{} items. ``Distilled'' is our recipe (8 seeds); ``prompted'' is the 2-shot protocol of regime 1. $\Delta$ = distilled $-$ prompted, paired source-cluster bootstrap. \emph{Exploratory}: the prompted rows are pre-registered; this pairing, and the peer's predictions on the subset, were added after all results were known (\S\ref{sec:prereg}).}\label{tab:ablation}
+\resizebox{\linewidth}{!}{\input{baselines_ablation}}
+\end{table}
+The body our judge is built on, prompted, is not a judge (Table~\ref{tab:ablation}).
+BitNet b1.58 2B4T with the regime-1 prompt ranks at chance, AUROC \blAbBitnetPromA\ci{\blAbBitnetPromAlo}{\blAbBitnetPromAhi}, and flags \blBitnetPromptedPosPct\% of responses. The same frozen body, read at mid-depth with our LoRA layers and head, reaches \blAbBitnetDistA: $\Delta$AUROC \blAbBitnetDA\ci{\blAbBitnetDAlo}{\blAbBitnetDAhi}, with ECE falling from \blAbBitnetPromE{} to \blAbBitnetDistE.
+The same holds for a full-precision body: Qwen2.5-1.5B-Instruct goes from AUROC \blAbQwenPromA{} prompted to \blAbQwenDistA{} distilled ($\Delta$ \blAbQwenDA\ci{\blAbQwenDAlo}{\blAbQwenDAhi}).
+For both bodies, the distillation recipe is what makes the model a usable judge; the choice of body is secondary (\S\ref{sec:peer}).
+
+\paragraph{Which parts of the recipe matter.}
+The recipe was found over four pre-registered rounds, and each round's failure explains one of its parts (Fig.~\ref{fig:gates}). These are not controlled ablations: the gate set and the stopping rule changed between rounds (Appendix~\ref{app:chron}).
+\begin{itemize}
+\item \textbf{A head on frozen final-layer features is not enough.} It learned little beyond task priors: test F1 \axRoneF, against \axPriorF{} for a predictor that outputs only each task's base rate.
+\item \textbf{A mid-depth read point helps, but frozen features hit a ceiling.} Selecting the read depth on validation KL chose an intermediate layer for both bodies, and both still failed the gate (ternary \axRtwoTernG, peer \axRtwoPeerG{} on 300 validation responses), with summaries near chance. Both were well calibrated (test ECE \axRtwoE{} each): what capped them was discrimination, not calibration.
+\item \textbf{LoRA on two layers above the read point lifts both bodies to the gate.} The ternary student reached \axRthreeTernG{} and the peer \axRthreePeerG{} on the same 300 responses, indistinguishable at that $n$.
+\item \textbf{Eight seeds and a \rfNGate-response gate} turned that tie into the result of \S\ref{sec:full}.
+\end{itemize}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.68\linewidth]{f4_gates_across_rounds.pdf}
+\caption{Gate AUROC as the recipe developed (95\% CIs; source-cluster bootstrap). R1--R3 gate on 300 RAGTruth-val responses (CIs $\approx\pm0.05$--$0.06$); R4 gates on \rfNGate{} held-out responses, averaging 8 seeds. The dotted line is the pre-registered 0.85 gate.}\label{fig:gates}
+\end{figure}
+
+\subsection{Cost and footprint}\label{sec:cost}
+\begin{table}[t]\centering\small
+\caption{Deployment cost on the comparison items (median latency per judgment; \$ per 100K judgments = latency $\times$ hourly price; GPU at the rented RTX 4090's \$\blVastUsdH/h, CPU at the author's server's \$\blOursCpuRate/h). All at batch 1. Llama-3.1-8B is the best prompted model.}\label{tab:cost}
+\input{baselines_cost}
+\end{table}
+\begin{itemize}
+\item \textbf{GPU.} At batch 1 the judge costs \$\blOursUsd{} per 100K judgments against \$\blMiniCheckUsd{} for MiniCheck-7B (\blMiniCheckOverGpu$\times$), Table~\ref{tab:cost}. MiniCheck's figure covers every sentence of a response, and batched serving would lower both.
+\item \textbf{CPU.} The judge runs without a GPU on a 6-core desktop CPU at \blOursCpuLat\,s per judgment. It is not the cheaper option: at \$\blOursCpuUsd{} per 100K it costs \blCpuOverMiniCheck$\times$ MiniCheck-7B on a rented GPU, because our CPU path runs the unpacked PyTorch model, not native ternary kernels. The CPU path is for deployments without a GPU, not for cost.
+\item \textbf{Parameters.} The judge executes \rfParamsB B parameters: \axBodyExecB B in the 17 body layers it runs plus the embeddings, and \axTrainTern M trainable. That is \rfParamsPctTeacher\% of the teacher's \axTeacherParamsB B-parameter backbone.\footnote{The teacher's count is the model metadata recorded in our pre-registration. Counting the checkpoint's safetensors headers (revision \texttt{\axTeacherRev}; the study did not pin a revision) gives \axTeacherCkptB B, which includes a \axTeacherVisB B vision encoder and excludes the \axTeacherJointB B joint head (\path{results/teacher_param_count.json}).}
+\item \textbf{Disk.} The ternary body is a \axDiskTQ\,GB file (llama.cpp TQ2\_0) or \axDiskIS\,GB (bitnet.cpp I2\_S); the adapter and head add a \axDiskHead\,GB fp32 checkpoint, \axDiskTotalTQ\,GB in total with TQ2\_0. Both body files hold all 30 layers, so a body truncated to the 17 layers the judge runs would be smaller.
+\item \textbf{Native kernels.} On the same CPU, a 1,024-token prefill of the full 30-layer body takes \axLatIS\,s with bitnet.cpp I2\_S \citep{wang2025bitnetcpp,bitnetcpp}, \axLatTQ\,s with llama.cpp TQ2\_0 \citep{llamacpp} and \axLatF\,s with an f16 GGUF of the same ternary values (a storage-format speed-up, not ternary versus full precision; \path{results/latency_native.json}). The judge runs 17 of those 30 layers; the head adds \axLatHead\,s. A judge ported to these kernels has not been built or fidelity-checked.
+\item \textbf{Precision.} Through transformers' BitNet path, the body's residual stream exceeds the fp16 range at mid-depth (non-finite hidden states on 50/50 inputs). Train and cache in fp32 or bf16.
+\end{itemize}
+
+\section{Choosing a judge}\label{sec:choose}
+Table~\ref{tab:decision} turns \S\ref{sec:compare} into a decision boundary. It is specific to response-level grounding on RAGTruth-like data (QA, summaries, data-to-text) at this scale.
+\begin{table}[t]\centering\small
+\caption{Which small grounding judge to use. Evidence: \S\ref{sec:compare}, Tables~\ref{tab:baselines}--\ref{tab:cost}.}\label{tab:decision}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{6.0cm}}\toprule
+your situation & use & because \\\midrule
+GPU available, a few hundred labelled in-domain examples & \textbf{specialist} (MiniCheck-7B) + Platt & best ranking (AUROC \blMiniCheckA); after Platt, best on every metric (F1 \blMiniCheckFPlatt, ECE \blMiniCheckEPlatt) \\[2pt]
+no labels; calibrated probabilities needed without recalibration & \textbf{distilled judge} & ECE \blOursE{} raw vs.\ \blMiniCheckE{} for the specialist; F1 tied \\[2pt]
+no GPU (edge, CPU-only, memory-bound) & \textbf{distilled ternary judge} & \rfParamsB B executed parameters, runs on a desktop CPU (\blOursCpuLat\,s); not cheaper per judgment than a rented GPU \\[2pt]
+GPU, cost-sensitive at batch 1 & \textbf{distilled judge} & \$\blOursUsd{} vs.\ \$\blMiniCheckUsd{} per 100K, with lower AUROC \\[2pt]
+any, with a small prompted LLM & \textbf{do not} & every model 1.2--8B clearly worse on all four metrics; below 3B, one-way answers \\\bottomrule
+\end{tabular}
+\end{table}
+Two conditions qualify the distilled rows.
+\begin{itemize}
+\item \textbf{Distilling needs a teacher and in-domain data.} Our judge was distilled from a 27B teacher on RAGTruth-train; a practitioner without access to a strong teacher, or with a task far from the distillation data, should not expect these numbers.
+\item \textbf{It is a binary, response-level judge}, weak on summaries (\S\ref{sec:full}). Typed verdicts (weakened vs.\ contradicted) are not available from it.
+\end{itemize}
+
+\section{The distilled judge on the full test set}\label{sec:full}
+The comparison above uses a \blN-item subset. On the full RAGTruth test set (2,700 responses; 900 each of QA, Summary and Data2txt; 943 hallucinated), under exactly the Decision Index 0.2.1 protocol (benchmark 59: byte-identical data at a pinned commit, $P(\text{yes})\ge0.5$, F1 pooled over all rows), the round-4 students give Table~\ref{tab:main}.
+Before any test metric was computed, each body had to pass a pre-registered \emph{competence gate} on a held-out set: every train-split response of \axGateSources{} held-out RAGTruth source documents, \rfNGate{} responses, disjoint by source from training, validation, the Platt slice and test. The gate statistic $G$ is the 8-seed mean AUROC; PASS if $G\ge\rfGateThr$, FAIL if the 95\% CI upper bound is below \rfGateThr, otherwise BORDERLINE.
+
+\begin{table}[t]\centering\small
+\caption{The distilled judges on the full RAGTruth test set, 8-seed means; gate on \rfNGate{} held-out responses. The teacher row is the distillation target (Clef-27B NF4 + frozen Platt), the ceiling.}\label{tab:main}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}\toprule
+ & gate $G$ (95\% CI) & gate & test F1 & AUROC & ECE & Brier \\\midrule
+ternary judge (BitNet 2B4T body) & \rfTernG\ci{\rfTernGlo}{\rfTernGhi} & \rfTernGate & \rfTernF & \rfTernA & \rfTernE & \rfTernB \\
+\emph{teacher + Platt (Clef-27B)} & & & \emph{\rfTeacherF} & \emph{\rfTeacherA} & \emph{\rfTeacherE} & \emph{\rfTeacherB} \\\midrule
+fp peer (Qwen2.5-1.5B body) & \rfPeerG\ci{\rfPeerGlo}{\rfPeerGhi} & \rfPeerGate & \rfPeerF & \rfPeerA & \rfPeerE & \rfPeerB \\
+$\Delta$ (ternary $-$ peer) & \rfDG\ci{\rfDGlo}{\rfDGhi} & & \rfDF & \rfDA & \rfDE & \rfDB \\
+\quad 95\% CI & & & \ci{\rfDFlo}{\rfDFhi} & \ci{\rfDAlo}{\rfDAhi} & \ci{\rfDElo}{\rfDEhi} & \ci{\rfDBlo}{\rfDBhi}\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{What transfers from the teacher: ranking and calibration}
+\textbf{Ranking.} The ternary judge reaches test AUROC \rfTernA{} against the teacher's \rfTeacherA, \rfAurocPctTeacher\% of it.
+On the held-out gate its 8-seed mean is \rfTernG, CI \ci{\rfTernGlo}{\rfTernGhi}: by our own pre-registered rule this is \rfTernGate, just under the \rfGateThr{} bar we set before seeing it. The judge is close to the bar, not over it.
+
+\textbf{Calibration.} Mean test ECE is \rfTernE, against \rfTeacherE{} for its Platt-recalibrated target and \rfTeacherRawE{} for the raw teacher.
+Per-seed ECE ranges over \axTernSeedEceMin--\axTernSeedEceMax{} (Fig.~\ref{fig:seeds}), and the reliability curves of all 8 seeds track the teacher's (Fig.~\ref{fig:rel}).
+After an exploratory per-student Platt fit, mean test ECE falls to \axTernPlattEce.\footnote{Per-arm ECE CIs sit above their point estimates (e.g.\ \rfTernE, CI \ci{\axTernEcelo}{\axTernEcehi}). This is the known upward resampling bias of binned ECE; comparisons rest on paired differences, which are much less affected.}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{f6_reliability.pdf}
+\caption{Reliability on RAGTruth test, one line per seed, against the Platt-recalibrated teacher (dashed). Left: the ternary judge. Right: the full-precision peer.}\label{fig:rel}
+\end{figure}
+
+\subsection{What does not transfer}
+\textbf{F1 parity, and summaries.}
+Test F1 is \rfTernF{} against the teacher's \rfTeacherF.
+The gap is concentrated in summaries (Table~\ref{tab:task}), where the judge's F1 is \rfTernFSummary.
+Summaries were the weakest task in every round and for both bodies. A deployment that relies on summary checking should not use this judge without more work.
+
+\begin{table}[t]\centering\small
+\caption{Per-task RAGTruth test F1 (8-seed means for students).}\label{tab:task}
+\begin{tabular}{lccc}\toprule
+ & QA & Summary & Data2txt \\\midrule
+teacher + Platt & \rfTeacherFQA & \rfTeacherFSummary & \rfTeacherFDataTotxt \\
+ternary judge & \rfTernFQA & \textbf{\rfTernFSummary} & \rfTernFDataTotxt \\
+fp peer & \rfPeerFQA & \rfPeerFSummary & \rfPeerFDataTotxt \\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Typed verdicts.}
+Clef answers a schema of typed questions; our judge was distilled on one binary question.
+On GROUNDBENCH's held-out 4-way split (grounded / weakened / unsupported / contradicted; Appendix~\ref{app:gb}) it scores \rfTernGbAcc{} accuracy (peer \rfPeerGbAcc), against \rfTeacherGbAcc{} for the recalibrated teacher.
+That is \emph{worse} than an earlier frozen-feature ternary student (\axRtwoGbAcc), so the move to response-level LoRA training on the binary question coincided with losing what little 4-way transfer there was.
+\textbf{What this recipe yields is a calibrated binary hallucination judge, not a full System One judge.}
+
+\subsection{Which body: ternary or full precision (descriptive)}\label{sec:peer}
+Under the identical recipe, the ternary-bodied judge outscored the full-precision peer on the held-out gate, $\Delta G=\rfDG\ci{\rfDGlo}{\rfDGhi}$; the peer FAILS its gate. On the test set every difference is within noise (Table~\ref{tab:main}), and on the comparison subset the two are close (Table~\ref{tab:ablation}).
+The arm distributions overlap: the best peer seed (\axPeerBestSeedG) beats \axNTernSeedsBelowPeerBest{} ternary seeds (\axTernSeedsBelowPeerBest) (Fig.~\ref{fig:seeds}).
+There is no evidence of worse calibration for the ternary body: $\Delta$ECE $=$ \rfDE\ci{\rfDElo}{\rfDEhi}. That difference is carried by two peer seeds (ECE \axPeerTopEceA{} and \axPeerTopEceB; dropping them moves $\Delta$ECE to $\axDEceDropTwo$), so the supported claim is about \emph{stability}: ternary-judge ECE ranges over \axTernSeedEceMin--\axTernSeedEceMax{} across seeds, the peer's over \axPeerSeedEceMin--\axPeerSeedEceMax.
+Because the peer is a different, smaller model pretrained on more tokens (Table~\ref{tab:arms}), none of this says ternary beats full precision. For a practitioner choosing between these two bodies under this recipe, the ternary one is not the weaker choice.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{f5_seed_spread.pdf}
+\caption{Per seed: gate AUROC (left) and RAGTruth test ECE (right); bars are arm means.}\label{fig:seeds}
+\end{figure}
+
+\section{The comparison target for a ternary model}\label{sec:original}
+This paper compares the ternary judge with practical alternatives. The study began with a different question; this section explains why that question could not be answered for this checkpoint.
+
+\subsection{The question we set out to ask}
+The study was designed to answer \emph{does calibration survive ternarization?}
+The pre-registered estimand was $\Delta\text{ECE}=\overline{\text{ECE}}_\text{ternary}-\overline{\text{ECE}}_\text{control}$ on RAGTruth test, interpreted only if both students passed the competence gate, because comparing the calibration of a judge that cannot discriminate is meaningless.
+In rounds 2--4 the gate never allowed it: in round 4 the peer FAILS, so by the decision table the result is a \emph{capability} result.
+Our round-2 pre-registration called the peer a capability-matched control and would have read a pass as ``calibration survives ternarization''. We withdraw that reading: as an external review pointed out before round 5, the peer is a different model, so even a clean pass could only have answered a practical question (Q2c below).
+Asking whether \emph{ternarization} changes calibration needs the same checkpoint with and without the ternarizer. Microsoft publishes the bf16 master weights of BitNet b1.58 2B4T \citep{bitnetbf16card}, and round 5 was to train the recipe on them. The external review made a dtype and identity smoke test of that arm mandatory before any training. The smoke test closed the round.
+
+\subsection{The master weights are not a language model}
+\paragraph{The repository re-ternarizes by default.}
+Its configuration declares \texttt{quantization\_mode: online}, so loading it as published applies absmean weight ternarization and int8 activation quantization on the fly. A naive ``bf16 arm'' would silently be a second ternary arm. We removed the quantization config and asserted that every projection is a plain linear layer.
+
+\paragraph{Same checkpoint.}
+Through the repository's own online quantizer, the master weights reproduce the packed release: perplexity \axPplOnline{} vs.\ \rfPplPacked{} on the same 1,024 tokens; an identical greedy answer to a probe question; and a mean token cosine of \axSmokeMeanCos{} at layer 15 over \axSmokeN{} training items.
+
+\paragraph{Not a language model without the ternarizer.}
+Table~\ref{tab:ppl} and Fig.~\ref{fig:ppl} show five forward passes over the same weights.
+\begin{itemize}
+\item \textbf{Unquantized, the master weights reach perplexity \rfPplUnq} and greedily emit ``and and and \ldots''.
+\item \textbf{The collapse is caused by removing the weight ternarizer alone.} Ternary weights with full-precision activations give \rfPplTernW; full-precision weights with int8 activations give \axPplIntAct.
+\item \textbf{The latent weights are far from what the network computes with.} Across all \axNMat{} decoder projection matrices, $\|W-\mathrm{tern}(W)\|/\|W\|$ has mean \axRelDistMean, range \axRelDistMin--\axRelDistMax{} (Fig.~\ref{fig:latent}).
+\item \textbf{The planned features would have been very different.} Hidden states of the unquantized forward have mean token cosine \axLayerCosMin--\axLayerCosMax{} to the release's over layers 1--29 and \axLayerCosOut{} at the output, with \axLayerCosRead{} at the read depth $d^*=15$ on the probe text (\axFeatCosTrain{} averaged over \axSmokeN{} training items; Fig.~\ref{fig:latent}).
+\end{itemize}
+The specified numerical checks passed (fp32 finite on all \axSmokeN{} items; fp16 non-finite on all \axSmokeNonfinite), so the round was closed on the identity finding, not on numerics.
+Microsoft's guidance already treats the file as training state: the model card says to use it ``only for training or fine-tuning purposes''.
+
+\begin{table}[t]\centering\small
+\caption{Same checkpoint, five forward passes (CPU fp32; identical 1,024 tokens). Our own re-implementation of the ternary + int8 quantizer gives \axPplOwn, against the repository's \axPplOnline.}\label{tab:ppl}
+\begin{tabular}{lr}\toprule
+forward pass & perplexity \\\midrule
+packed ternary release & \rfPplPacked \\
+master weights, ternary weights + int8 activations (repository quantizer) & \axPplOnline \\
+master weights, ternary weights, fp32 activations & \rfPplTernW \\
+master weights, fp weights, int8 activations & \axPplIntActExact \\
+master weights, unquantized (the planned control) & \textbf{\axPplUnqExact} \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\linewidth]{f1_ppl_collapse.pdf}
+\caption{Perplexity of the five forward passes in Table~\ref{tab:ppl}, log scale. Hatched: weight ternarizer removed.}\label{fig:ppl}
+\end{figure}
+\begin{figure}[t]\centering
+\begin{subfigure}{0.48\linewidth}\includegraphics[width=\linewidth]{f2_latent_distance.pdf}\caption{Relative distance of each master projection matrix from its own ternary projection.}\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}\includegraphics[width=\linewidth]{f3_layer_cosine.pdf}\caption{Hidden-state cosine to the packed release, by layer.}\end{subfigure}
+\caption{The master weights are latent QAT parameters, not a full-precision model.}\label{fig:latent}
+\end{figure}
+
+\subsection{Decomposing the question}\label{sec:decomp}
+``Does calibration survive ternarization?'' conflates three questions.
+\begin{description}
+\item[Q2a] \emph{Does a ternary-trained model calibrate worse than an identically full-precision-trained twin?}
+This needs two pretraining runs that differ only in the quantizer. Only a model's original developers can produce them. It is \textbf{out of scope} here.
+\item[Q2b] \emph{Given this QAT checkpoint, does the ternarized forward calibrate worse than its full-precision forward?}
+This presupposes that the full-precision forward is a model. For BitNet b1.58 2B4T it is not. Q2b is \textbf{ill-posed for this checkpoint}: the ternary network is not a degraded copy of anything, but the only model the published weights define.
+\item[Q2c] \emph{Does a ternary-bodied judge compare well with the practical alternatives?}
+This is \textbf{answerable}, and it is the question this paper answers: against a full-precision body under the same recipe (\S\ref{sec:peer}), and against prompting and a specialist (\S\ref{sec:compare}).
+\end{description}
+If the round-5 finding generalizes to other models trained from scratch with the quantizer in the loop, studies of calibration ``under quantization'' of such models can only be studies of Q2c, or of Q2a where twins exist, and never of Q2b.
+\textbf{Hypothesis (untested here):} the master weights of other absmean-ternary QAT-from-scratch LLMs behave the same way. QAT initialized from a full-precision checkpoint \citep{wu2025bitdistill} and post-training ternarization \citep{wang2026catq} are different, because there an original exists by construction.
+\textbf{What a ternary body gives up}, then, cannot be measured against its own full-precision self. Against the alternatives, what this judge gives up is ranking quality relative to a 7B specialist and to its teacher, F1 on summaries, and typed verdicts; what it does not appear to give up is calibration.
+
+\section{How the study was run}\label{sec:prereg}
+\paragraph{Hash chain.}
+Before each round we wrote a brief (design, estimands, decision table, budget) and appended its SHA-256 with a UTC timestamp to an append-only file. We then appended hashes of the frozen code, the data, and, before any test metric was computed, the gate result file itself.
+Up to the round-5 closure the file holds 133 lines and 28 annotated events, from the benchmark pre-registration (2026-10-03T04:31Z) to the closure itself (2026-10-13T02:26Z). The baseline study's protocol, its amendments and the paper's derived statistics are appended after it.
+The round-4 analysis script refuses to compute test metrics until the gate file exists and is hashed. That happened at 2026-10-09T20:37:20Z.
+
+\paragraph{Decision rules.}
+The gate rule is deliberately asymmetric: FAIL is the strong statement, PASS the weak one.
+The calibration estimand $\Delta$ECE had a non-inferiority margin of $+0.02$: SURVIVES if the CI upper bound is $\le +0.02$, DEGRADES if the CI lower bound is $>0$, otherwise INCONCLUSIVE.
+\textbf{The margin was not derived from first principles.} It is larger than the teacher's entire post-Platt ECE (\rfTeacherE), so we never lean on it. The estimand was interpreted only if the decision table allowed it; in rounds 2--4 it never did.
+
+\paragraph{The baseline study.}
+Its protocol (items, models with pinned revisions, prompt, elicitation, metrics, bootstrap, latency and cost rules, and the honesty rule) was hashed before any baseline ran; a 20-item smoke test preceded the main run on one rented GPU. Seven amendments followed, none touching prompts, parsing, metrics or items (Table~\ref{tab:amend}).
+\textbf{Exploratory additions for this paper} were made after all results were known and are labelled where used: the same-body pairing of Table~\ref{tab:ablation} (including scoring the full-precision peer's stored predictions on the subset), the sub-3B one-way statistics, and the cost table's CPU price.
+
+\paragraph{Amendments.}
+Table~\ref{tab:amend} lists every change to a pre-registered design, with the time it was hashed and what data existed at that time.
+Two compromised runs are reported, not hidden: round-2 launch 1 (disk quota) and round-3 run 1 (two bugs of ours; Appendix~\ref{app:chron}).
+The least defensible entry is R3-C: wall-clock caps were removed \emph{during} a running round-3 job on the owner's instruction, and one capped seed was then continued under a procedure hashed before the cap bound.
+The round-4 BORDERLINE/parity row was designed \emph{after} seeing round 3's near-tie and is labelled as such.
+Before round 5, an independent adversarial review re-derived every round-4 headline number from the raw per-seed predictions with separate code. It found seven small defects, three of them reporting errors in our round-4 write-up (now corrected), and set seven pre-registration conditions for a final round, all accepted. There is no round 6.
+
+\paragraph{Stopping-rule asymmetries.}
+A wall-clock window buys more evaluations for the faster arm. The asymmetry favoured the arm that lost: the peer received \axEvalsPeer{} validation evaluations against the ternary arm's \axEvalsTern, and still lost the gate. The rule was identical for both arms, arms were paired per host, and selection is by validation KL, not by time.
+The gate set was enlarged \emph{before} round 4. With round 3's $n=300$, a FAIL verdict would have been nearly impossible to reach, so enlarging it made it easier for the project to convict itself.
+
+\begin{table}[t]\centering\small
+\caption{Amendment history (timestamps UTC, from the hash chain). ``Data at the time'' is the most outcome-relevant information that existed when the change was hashed.}\label{tab:amend}
+\begin{tabular}{p{2.6cm}p{6.2cm}p{4.9cm}}\toprule
+hashed & change & data at the time \\\midrule
+10-03 04:33 & benchmark: evaluation script + one sensitivity subset after a blind label audit & no model predictions read \\
+10-03 13:10 & teacher = Clef-27B + 4-class recalibration, chosen \emph{post hoc} on dev after the pre-registered probe failed its gate & dev only; held-out untouched \\
+10-03 13:47 / 21:35 / 10-04 02:47 & Phase-3 addenda A (RAGTruth protocol pin), B (budget/dtype rules), C (fp32 body) & no student results \\
+10-07 19:20 & R2-A: two-phase fp8 cache after launch 1 died on a hidden disk quota & no outputs from launch 1 \\
+10-09 01:50 & round-3 run-1 bug fixes (double-counted GPU sharing; non-detached watchdog); rerun decided \emph{after} a near-pass & run-1 results (reported) \\
+10-09 03:55 & R3-B: plateau + 1\,h stopping, constant LR (owner instruction) & run-1 results \\
+10-09 04:27 / 05:33 & R3-C: wall caps removed \emph{live}; continuation procedure for a capped seed & run 2 in progress, no gate \\
+10-09 13:32 & round 4: 2,974-response gate set, 8 seeds, CI-based gate, BORDERLINE/parity row (designed after round 3's 0.853 / 0.843) & round-3 results \\
+10-09 16:46 & per-instance verified teardown (procedural only) & round 4 in progress \\
+10-13 02:26 & round 5 closed before launch (\S\ref{sec:original}); smoke identity criterion changed from min to mean cosine after a 2-item trial & smoke trial only; no training \\
+10-16 13:13--15:35 & baseline study (\S\ref{sec:protocol}): protocol hashed before any baseline ran; seven amendments (BOS handling; GPU environment $\times$2; a device bug in our own latency run; provenance verified against the official gated repositories; an id-set assertion that stopped one model before any output; re-run of one model after a host outage), none touching prompts, parsing, metrics or items & A1--A3: smoke items only; A4--A7: completed outputs of other models existed, none changed \\
+10-16 (post-results) & exploratory additions for the comparative framing: same-body pairing incl.\ the peer on the subset; sub-3B one-way statistics; CPU price (author-supplied) & all results known \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{One benchmark family, one subset.} The comparison uses \blN{} RAGTruth test items, response-level, three tasks. Our judge is in-distribution for RAGTruth and the prompted models and MiniCheck-7B are not; that favours the judge, and the specialist still ranks better.
+\item \textbf{Prompting is evaluated narrowly.} One fixed 2-shot prompt, greedy decoding, no chain of thought, no per-model search. Better prompts may help larger models; the sub-3B one-way behaviour makes large gains there unlikely, but we did not test it.
+\item \textbf{Batch-1 costs.} All latency and cost figures are batch 1. Batched serving would lower every GPU row; our CPU path is unoptimized PyTorch, and a native-kernel judge has not been built or fidelity-checked.
+\item \textbf{Re-running the judge} moves individual probabilities, even on a GPU with the evaluation's own software stack (median $|\Delta p|$ \blGpuReproMed, \blGpuReproFlips{} of \blN{} verdicts flip), while leaving AUROC and F1 essentially unchanged; table metrics use the stored evaluation predictions.
+\item \textbf{One checkpoint, one teacher.} Both the recipe result and the round-5 finding concern BitNet b1.58 2B4T only. The teacher is 4-bit, chosen post hoc on dev data, and its calibrated target is a Platt fit.
+\item \textbf{Teacher training data are undisclosed.} Clef's card and announcement do not say whether RAGTruth (train or test) was used in its post-training. Our distillation targets were generated on RAGTruth-train only, but if the teacher saw test items, its test scores and, through distillation, the judge's could be inflated. MiniCheck-7B's card lists its training data, which do not include RAGTruth.
+\item \textbf{The peer is a different model} (Table~\ref{tab:arms}); the body comparison supports Q2c only.
+\item \textbf{Binary only.} Typed verdicts did not transfer, and summary F1 is \rfTernFSummary.
+\item \textbf{Statistics.} 8 seeds is thin. A with-replacement bootstrap over 8 seeds shrinks the seed-variance component by about $7/8$; a paired $t$-interval on the per-seed $\Delta G$ gives a consistent \ci{\axDGtlo}{\axDGthi}. The non-inferiority margin is unprincipled.
+\item \textbf{Exploratory pieces} (Table~\ref{tab:ablation}, the one-way statistics, the CPU price) were added after all results were known.
+\end{itemize}
+
+\section{Conclusion}
+We compared three ways to obtain a small grounding judge under one pre-registered protocol.
+\begin{itemize}
+\item \textbf{Prompted LLMs.} Every model from 1.2B to 8B we tried was clearly worse than a distilled judge on all four metrics, and those below 3B gave nearly constant answers.
+\item \textbf{Specialist.} With a GPU and a few hundred labelled in-domain examples, MiniCheck-7B is the better choice: it ranks best, and after a Platt fit it is the best small judge on every metric we measured.
+\item \textbf{Distilled judge.} Without labels or a GPU, or when calibrated probabilities are needed without recalibration, a distilled judge is preferable. Ours matches the specialist's F1, is better calibrated before recalibration, executes \rfParamsB B parameters and runs on a CPU, though not more cheaply per judgment than a rented GPU.
+\item \textbf{Recipe.} The same bodies, prompted, do not function as judges; the recipe accounts for the difference. It consists of a frozen body read at mid-depth, LoRA on the two layers above, a Clef-style head, and KL distillation from a strong, recalibrated teacher, with checkpoints selected by validation KL. It yields a calibrated binary judge, weak on summaries, not a typed-verdict judge.
+\item \textbf{Comparison target.} Ternary models trained from scratch should be compared with deployable alternatives rather than with a full-precision original; for BitNet b1.58 2B4T, no such original exists.
+\end{itemize}
+
+\paragraph{Reproducibility.}
+We release, at \releaseurl, the code (student training and evaluation, the baseline study, and the scripts that typeset this paper), the hash chain \path{groundbench/PREREG.sha256}, the students' per-seed predictions, all results files (\path{results/*.json}), the baseline study's protocol, runs and analysis (\path{baselines/}), and GROUNDBENCH. We do not redistribute the training sets, the model checkpoints or RAGTruth itself; the scripts that built the training sets are included.
+Every statistic in the comparison is produced by \path{baselines/analyze.py} (pre-registered) or \path{baselines/ablation_pairs.py} (exploratory) and typeset by \path{paper/compute_paper_stats.py}.
+The remaining numbers from the study (rounds 1--5, the per-seed results of Appendix~\ref{app:seeds}, the native-kernel latencies, the cache-replay check, the teacher's parameter count and GROUNDBENCH) are typeset from results files by \path{paper/tools/compute_aux_macros.py}; \path{paper/tools/export_aux_results.py} writes those results files that did not exist before, from the benchmark logs, the per-seed training histories, the benchmark files, and a CPU re-run of the replay check; \path{paper/tools/count_teacher_params.py} reads the teacher's parameter count from its weight-file headers.
+The exceptions are the head's CPU latency and the fp16 overflow count, which are quoted from the round-1 write-up because no raw log was kept; process descriptions (hash-chain counts, the round-3 run-1 budget) quoted from the files they describe; and external results quoted from their sources.
+GROUNDBENCH is released with per-source attribution. Its excerpts are arXiv abstracts (arXiv metadata, CC0), passages of one CC~BY~4.0 paper, and excerpts of the author's own write-ups. The full-text passages of a further paper, used only by development-split cases, are not redistributed: \path{groundbench/restore_pudghost.py} re-extracts them from the paper's arXiv PDF and checks the rebuilt file against its pre-registered hash.
+
+\paragraph{AI-assistance disclosure.}
+AI systems (Claude, Anthropic), working under the author's direction, wrote the study's code, ran its experiments and drafted this manuscript. The author directed the work, reviewed the results and the text, and takes sole responsibility for the content. Every result of our experiments reported here is computed by the released scripts, except the two quantities named in the Reproducibility paragraph, which are quoted from the released round-1 write-up.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{RAGTruth context}\label{app:context}
+\begin{table}[h]\centering\small
+\caption{RAGTruth context, not head-to-head except where the unit and protocol match. External numbers are as reported by their sources.}\label{tab:context}
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}\toprule
+system & RAGTruth result & unit \\\midrule
+Clef-27B NF4 (ours, reproduced) & \rfTeacherRawF{} F1 & response level, full test, Decision Index 0.2.1 \\
+Jev (Decision Index board) \citep{decisionindex} & 0.765 F1 & response level, full test, Decision Index 0.2.1 \\
+ternary judge (ours, 8-seed mean) & \rfTernF{} F1 & response level, full test, Decision Index 0.2.1 \\
+fine-tuned Llama-2-13B \citep{niu2024ragtruth} & 78.7 F1 & response level \\
+LettuceDetect-large \citep{kovacs2025lettucedetect} & 79.22 F1 & response level \\
+Bespoke-MiniCheck-7B \citep{minicheckrepo} & 84.0 BAcc & claim level (LLM-AggreFact); not comparable \\
+Bespoke-MiniCheck-7B (ours, run by us) & \blMiniCheckF{} F1 & response level, \blN-item subset (\S\ref{sec:compare}) \\\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Round-by-round chronology}\label{app:chron}
+\paragraph{Round 1: frozen final layer.}
+A head on frozen final-layer BitNet features learned little beyond task priors: RAGTruth test F1 \axRoneF, against \axPriorF{} for a predictor that outputs only each task's base rate; validation AUROC \axRoneValA\ci{\axRoneValAlo}{\axRoneValAhi}; ECE \axRoneE.
+
+\paragraph{Round 2: frozen mid layer, both bodies.}
+Round 2 trained to convergence and selected the feature depth on validation KL; both bodies chose an intermediate layer.
+Both arms failed the gate: ternary \axRtwoTernG\ci{\axRtwoTernGlo}{\axRtwoTernGhi}, peer \axRtwoPeerG\ci{\axRtwoPeerGlo}{\axRtwoPeerGhi}.
+Summaries remained near chance (within-task AUROC $\approx$\axRtwoSummaryA). Both students were well calibrated (test ECE \axRtwoE{} each).
+
+\paragraph{Round 3: LoRA.}
+LoRA on two layers above $d^*$ lifted both arms to the threshold.
+\textbf{Run 1} was compromised by two bugs of ours, which left the arms unequally trained; we report it and do not use it.
+\begin{itemize}
+\item \textbf{Double-counted GPU sharing.} A budget rule multiplied a step time that had been measured under two-process GPU sharing by the concurrency factor again. The peer arm was cut to about 1.5K effective optimizer steps, and the ternary arm to 3 epochs.
+\item \textbf{Inactive watchdog.} A non-detached SSH call left the five-minute checkpoint pulls inactive for the whole job.
+\end{itemize}
+Both were fixed and hashed before the rerun. The rerun was decided after seeing a near-pass (\axRthreeRunOneG); it is justified by the procedural violation, and we report both runs.
+\textbf{Run 2}'s pre-registered seed-0 gate gave ternary \axRthreeTernG{} (PASS) and peer \axRthreePeerG{} (FAIL), the decision table's ``anomaly'' row.
+On $n=300$ these are indistinguishable: CIs \ci{\axRthreeTernGlo}{\axRthreeTernGhi} and \ci{\axRthreePeerGlo}{\axRthreePeerGhi}, paired difference \axRthreeD\ci{\axRthreeDlo}{\axRthreeDhi}.\footnote{The two values agree in every decimal after the second: \axRthreeTernGlong{} and \axRthreePeerGlong. Both are real AUROCs from different checkpoints, recomputed from independent raw prediction files. With \axRthreePos{} positives and \axRthreeNeg{} negatives, AUROC is quantized to steps of $1/\axRthreeSteps$, and 0.01 is exactly \axRthreeStepsHundredth{} steps.}
+
+\paragraph{Round 4: eight seeds, \rfNGate-response gate.}
+Reported in \S\ref{sec:full}. Under the pre-registered table, one FAIL makes round 4 a \emph{capability} result, so the calibration estimand was not interpreted.
+
+\paragraph{Round 5: the bf16 arm.}
+Closed at its pre-launch smoke test (\S\ref{sec:original}); no instance was created.
+
+\section{GROUNDBENCH}\label{app:gb}
+GROUNDBENCH (\axGbN{} cases, \axGbSrc{} sources) is our 4-way typed-verdict benchmark: each case is a claim and a source excerpt, labelled grounded, weakened, unsupported or contradicted against the excerpt alone, at the strength the claim states. It is secondary throughout.
+
+\paragraph{Construction.}
+\axGbSynth{} cases are synthetic. Each claim is produced from a real source excerpt by one of \axGbTransforms{} named transforms (for example paraphrase, dropping a caveat, generalizing from a subset to a population, reversing a direction, swapping an entity, or pairing a grounded claim with a different source's excerpt), so its label holds by construction.
+The excerpts are recent arXiv abstracts, most of them posted after the teacher's release, and verbatim excerpts of the author's own result write-ups.
+The other \axGbReal{} cases are real claims from the author's earlier project documents, each paired with the passage of the source it cites and labelled by hand.
+The classes are \axGbGrounded{} grounded, \axGbWeakened{} weakened, \axGbUnsupported{} unsupported and \axGbContradicted{} contradicted.
+Synthetic claims were drafted by LLM agents (Claude) under a frozen rubric. The author then reviewed every drafted claim against its excerpt; claims with a label the author would not defend were excluded rather than relabelled.
+
+\paragraph{Splits and checks.}
+Splits are by source document and were fixed before any model ran. A seeded hash targeted \axGbTargetPct\% of sources for the held-out split and realised \axGbHeldSrcPct\% (\axGbHeldSrc{} sources and \axGbHeldN{} cases held out; \axGbDevSrc{} sources and \axGbDevN{} cases for development).
+A blind re-labelling of \axGbAuditN{} random synthetic cases agreed on \axGbAuditAgree{} of them. Both disagreements were drop-caveat cases. The annotator was of the same model family as the drafters, so this agreement is an upper bound.
+Shallow-feature probes for generator artifacts narrowly tripped their pre-registered flags on the synthetic subset. The mitigation, also fixed before the teacher ran, is to report an artifact-hard subset separately.
+The construction, rubric and pre-registered protocol are in \path{groundbench/README.md} and \path{groundbench/AUTHORING.md}.
+
+\paragraph{Teacher results.}
+The teacher's held-out results (\axGbHeldN{} cases) are accuracy \rfTeacherGbAcc{} and ECE \axTeacherGbEce{} after 4-class recalibration, and \axTeacherGbRawAcc{} and \axTeacherGbRawEce{} raw.
+
+\section{Per-seed results}\label{app:seeds}
+\begin{table}[h]\centering\small
+\caption{Round-4 students, per seed. Gate AUROC is on the \rfNGate{} held-out responses; test F1 and ECE are on the full RAGTruth test set. \emph{Plateau} is the first epoch at which validation KL failed to improve; \emph{best} is the epoch of the kept checkpoint (lowest validation KL); \emph{evals} counts validation evaluations, including the partial epoch at the end of the one-hour extension. The bottom row gives arm means, and total evaluations. Generated from \texttt{results/round4\_gate.json}, \texttt{round4\_metrics.json} and \texttt{round4\_training.json}.}\label{tab:seeds}
+\resizebox{\linewidth}{!}{\input{appendix_perseed}}
+\end{table}
+\end{document}
